@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closer-to map: compare populations | XORPDE</title>
+  <meta name="description" content="Choose two or more populations and see which one every country or region of the world is genetically closer to, based on Global25 (G25) coordinates.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1114">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="XORPDE">
+  <meta property="og:title" content="Closer-To Map">
+  <meta property="og:description" content="Choose two or more populations and see which one every country is genetically closest to.">
+  <meta property="og:image" content="https://xorpde.github.io/compare-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo-180.png">
+  <script>
+    (function (root) {
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("xorpde-heatmap-theme");
+        if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="site.css?v=20261222z">
+  <link rel="stylesheet" href="compare.css?v=20261222z">
+  <script src="site.js?v=20261222z" defer></script>
+  <script src="compare-data.js?v=20261222z" defer></script>
+  <script src="compare.js?v=20261222z" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#search">Skip to the map tool</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-name" href="index.html">XORPDE</a>
+    <nav class="site-nav" aria-label="Tools">
+      <a href="calculator.html">Calculator</a>
+      <a href="pca.html">PCA plot</a>
+      <a href="hunter.html">HG &amp; Farmer</a>
+      <a href="heatmap.html">Heatmap</a>
+      <a href="compare.html" aria-current="page">Closer-to map</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch between light and dark" title="Light or dark"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <header class="hero">
+    <h1>Closer-To Map</h1>
+    <p class="subtitle">Choose two or more populations. Every country takes the colour of the one it is genetically closest to.</p>
+  </header>
+
+  <section class="card" aria-label="Populations">
+    <ul class="picks" id="picks"></ul>
+    <label class="label" for="search">Add a population <span class="opt">(2 to 6)</span></label>
+    <input type="search" id="search" autocomplete="off" spellcheck="false" placeholder="Search a name or paste a G25 line">
+    <div class="found" id="found"></div>
+    <p class="error" id="error" role="alert" hidden></p>
+    <noscript><p class="error">This map runs in your browser and needs JavaScript. Please turn it on and reload the page.</p></noscript>
+    <div class="samples" id="mine" hidden>
+      <span class="samples-label" id="mineLabel">Your coordinates from another tool:</span>
+      <div class="sample-buttons" id="mineButtons" role="group" aria-labelledby="mineLabel"></div>
+    </div>
+    <div class="samples">
+      <span class="samples-label" id="examplesLabel">Or try an example:</span>
+      <div class="sample-buttons" id="examples" role="group" aria-labelledby="examplesLabel"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Map">
+    <div class="map-bar">
+      <div class="mode-toggle" role="group" aria-label="Colour by">
+        <button type="button" class="mode-btn" data-unit="country" aria-pressed="true">Countries</button>
+        <button type="button" class="mode-btn" data-unit="region" aria-pressed="false">Regions</button>
+      </div>
+      <div class="mode-toggle" role="group" aria-label="Part of the map">
+        <button type="button" class="mode-btn" data-view="world" aria-pressed="false">World</button>
+        <button type="button" class="mode-btn" data-view="europe" aria-pressed="false">Europe</button>
+        <button type="button" class="mode-btn" data-view="balkans" aria-pressed="false">Balkans</button>
+      </div>
+    </div>
+    <div class="map-frame">
+      <canvas id="map" role="img" tabindex="0" aria-describedby="summary"></canvas>
+
+      <div class="map-zoom" role="group" aria-label="Zoom">
+        <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+        <button type="button" id="zoomOut" aria-label="Zoom out">&minus;</button>
+      </div>
+      <div class="map-tip" id="tip" role="status" hidden></div>
+    </div>
+    <div class="map-foot">
+      <p class="map-key" id="summary" role="status">Loading the map&hellip;</p>
+      <label class="check"><input type="checkbox" id="fade"> Fade near ties</label>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="save">Download world map</button>
+      <button type="button" class="btn btn-secondary" id="copyLink">Copy link</button>
+      <p class="hint" id="note" role="status"></p>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="about">About the map</h2>
+  <section class="about" aria-labelledby="about">
+    <p>The colour only says which of your chosen populations is closest, not that a place is close to it. Point at a place or tap it to see the distances. "Fade near ties" weakens the colour where the two closest populations are almost equally close.</p>
+    <p>A country is the average of its regions, weighted by rough population. Mixed regions are blended by rough population shares, and regions without their own sample are estimated from similar ones. Those say "estimated" when you point at them.</p>
+    <h3 id="credits">Data and credits</h3>
+    <p>Region averages come from the Moriopoulos Collection. You can choose populations from it and from Makedonas G25 (<a href="https://codeberg.org/MAKEDONAS/MAKEDONAS-G25" target="_blank" rel="noopener">codeberg.org/MAKEDONAS/MAKEDONAS-G25</a>), both in the Global25 system by Davidski (Eurogenes). Many peoples are in both, with slightly different averages. For Moriopoulos you also see how many people an average is based on.</p>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap"><p>Made by XORPDE</p></div></footer>
+</body>
+</html>

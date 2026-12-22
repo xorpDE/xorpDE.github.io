@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XORPDE: free G25 ancestry tools</title>
+  <meta name="description" content="Free tools for Global25 (G25) coordinates: a Balkan ancestry calculator, a hunter-gatherer and farmer model, a PCA plot, a genetic distance heatmap and a map that compares populations.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1114">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="XORPDE">
+  <meta property="og:title" content="Free G25 ancestry tools">
+  <meta property="og:description" content="A Balkan ancestry calculator, a Hunter-Gatherer &amp; Farmer model, a PCA plot, a genetic distance heatmap and a population comparison map for your G25 coordinates.">
+  <meta property="og:image" content="https://xorpde.github.io/index-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Previews of the calculators and maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo-180.png">
+  <script>
+    (function (root) {
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("xorpde-heatmap-theme");
+        if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="site.css?v=20261222z">
+  <script src="site.js?v=20261222z" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#tools">Skip to the tools</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-name" href="index.html" aria-current="page">XORPDE</a>
+    <nav class="site-nav" aria-label="Tools">
+      <a href="calculator.html">Calculator</a>
+      <a href="pca.html">PCA plot</a>
+      <a href="hunter.html">HG &amp; Farmer</a>
+      <a href="heatmap.html">Heatmap</a>
+      <a href="compare.html">Closer-to map</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch between light and dark" title="Light or dark"></button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <h1>Free G25 ancestry tools</h1>
+    <p class="subtitle">Ancestry calculators, a PCA plot and genetic distance maps for Global25 coordinates. Everything is calculated in your browser.</p>
+  </header>
+
+  <section class="card" aria-label="Your coordinates">
+    <div class="label-row">
+      <label for="coords">G25 coordinates <span class="opt">(scaled)</span></label>
+      <a href="heatmap.html#q-get">How do I get them?</a>
+    </div>
+    <textarea id="coords" class="is-short" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="coordsHint coordsError" placeholder="YourName,0.1234,0.1456,0.0234,... (25 values)"></textarea>
+    <p class="hint" id="coordsHint" role="status">Paste them once and every tool opens with them filled in. They stay in this browser tab.</p>
+    <p class="error" id="coordsError" role="alert" hidden></p>
+  </section>
+
+  <div class="tools" id="tools">
+    <article class="tool-card">
+      <div class="tool-shot">
+        <img class="shot-light" src="preview-calculator-light.webp?v=2" width="800" height="500" alt="The calculator with an example result: a bar with Thracian, Illyrian, Anatolian and Slavic shares">
+        <img class="shot-dark" src="preview-calculator-dark.webp?v=2" width="800" height="500" alt="The calculator with an example result: a bar with Thracian, Illyrian, Anatolian and Slavic shares" loading="lazy">
+      </div>
+      <div class="tool-body">
+        <h2><a href="calculator.html">Balkan Ancestry Calculator</a></h2>
+        <p>Thracian, Illyrian, Ancient Macedonian, Anatolian and Slavic shares, a pre-Slavic profile and the populations closest to you.</p>
+      </div>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-shot">
+        <img class="shot-light" src="preview-pca-light.webp" width="800" height="500" alt="The PCA plot: coloured dots for modern Balkan populations, grey diamonds for ancient ones">
+        <img class="shot-dark" src="preview-pca-dark.webp" width="800" height="500" alt="The PCA plot: coloured dots for modern Balkan populations, grey diamonds for ancient ones" loading="lazy">
+      </div>
+      <div class="tool-body">
+        <h2><a href="pca.html">Balkan PCA Plot</a></h2>
+        <p>Where you fall among modern Balkan and ancient populations, alone or together with other samples.</p>
+      </div>
+    </article>
+
+    <article class="tool-card">
+      <div class="tool-shot">
+        <img src="preview-heatmap.webp" width="800" height="500" alt="A heatmap of genetic distance over Europe and the Mediterranean">
+      </div>
+      <div class="tool-body">
+        <h2><a href="heatmap.html">Genetic Distance Heatmap</a></h2>
+        <p>A map of the regions genetically closest to you, for Europe, the whole world or one of nine other areas.</p>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-shot">
+        <img class="shot-light" src="preview-hunter-light.webp" width="800" height="500" alt="Example hunter-gatherer and farmer shares for the Albanian average" loading="lazy">
+        <img class="shot-dark" src="preview-hunter-dark.webp" width="800" height="500" alt="Example hunter-gatherer and farmer shares for the Albanian average" loading="lazy">
+      </div>
+      <div class="tool-body">
+        <h2><a href="hunter.html">Hunter-Gatherer &amp; Farmer</a></h2>
+        <p>Your ancestry as a mix of the earliest hunter-gatherers and farmers of West Eurasia.</p>
+      </div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-shot"><img src="preview-compare.webp?v=3" width="800" height="500" alt="Map of Europe coloured by which of two populations each country is closer to" loading="lazy"></div>
+      <div class="tool-body">
+        <h2><a href="compare.html">Closer-To Map</a></h2>
+        <p>Choose two or more populations and see which one every country or region of the world is genetically closer to.</p>
+      </div>
+    </article>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Made by XORPDE</p>
+  </div>
+</footer>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var X = window.XORPDE, field = document.getElementById("coords"), hint = document.getElementById("coordsHint"), error = document.getElementById("coordsError");
+    var start = hint.textContent;
+    function check() {
+      var text = field.value.trim(), read = X.parseCoordinates(text), n = read.samples.length;
+      X.remember(n ? text : "");
+      error.textContent = text && !n ? read.errors[0] || "Could not read this. Paste a line with a name and 25 numbers." : "";
+      error.hidden = !error.textContent;
+      hint.textContent = n > 1 ? n + " samples are ready. Open a tool." : n ? (read.samples[0].name || "Your sample") + " is ready. Open a tool." : start;
+      hint.classList.toggle("is-ok", n > 0);
+    }
+    X.coordinateField(field);
+    field.addEventListener("input", check);
+    check();
+  });
+</script>
+</body>
+</html>

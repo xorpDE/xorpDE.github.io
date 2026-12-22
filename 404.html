@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | XORPDE</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1114">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <script>
+    (function (root) {
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("xorpde-heatmap-theme");
+        if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="/site.css?v=20261222z">
+  <script src="/site.js?v=20261222z" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-name" href="/index.html">XORPDE</a>
+    <nav class="site-nav" aria-label="Tools">
+      <a href="/calculator.html">Calculator</a>
+      <a href="/pca.html">PCA plot</a>
+      <a href="/hunter.html">HG &amp; Farmer</a>
+      <a href="/heatmap.html">Heatmap</a>
+      <a href="/compare.html">Closer-to map</a>
+    </nav>
+    <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch between light and dark" title="Light or dark"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <header class="hero">
+    <h1>Page not found</h1>
+    <p class="subtitle">This address does not exist. Choose a tool above or go to the <a href="/index.html">home page</a>.</p>
+  </header>
+</main>
+
+<footer class="site-footer"><div class="wrap"><p>Made by XORPDE</p></div></footer>
+</body>
+</html>

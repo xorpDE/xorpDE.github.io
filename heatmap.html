@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genetic distance maps from G25 coordinates | XORPDE</title>
+  <meta name="description" content="Paste your G25 coordinates and get a free map of the regions genetically closest to you. The map is made in your browser and nothing is uploaded.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1114">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="XORPDE">
+  <meta property="og:title" content="Genetic distance maps from G25 coordinates">
+  <meta property="og:description" content="See which regions are genetically closest to your G25 coordinates.">
+  <meta property="og:image" content="https://xorpde.github.io/heatmap-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Example genetic distance map of the Mediterranean">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo-180.png">
+  <script>
+    (function (root) {
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("xorpde-heatmap-theme");
+        if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="heatmap-styles.css?v=20261222z">
+  <script src="heatmap-config.js?v=20261222z" defer></script>
+  <script src="heatmap-app.js?v=20261222z" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#create">Skip to the map tool</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-name" href="index.html">XORPDE</a>
+      <nav class="site-nav" aria-label="Tools">
+        <a href="calculator.html">Calculator</a>
+        <a href="pca.html">PCA plot</a>
+        <a href="hunter.html">HG &amp; Farmer</a>
+        <a href="heatmap.html" aria-current="page">Heatmap</a>
+        <a href="compare.html">Closer-to map</a>
+      </nav>
+      <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch between light and dark" title="Light or dark"></button>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <header class="hero">
+      <h1>Genetic Distance Heatmap</h1>
+      <p class="subtitle">See which regions are genetically closest to you. The map is made in your browser and nothing is uploaded.</p>
+    </header>
+
+    <section class="section" id="create" aria-label="Create your map">
+      <form class="tool" id="map-form" novalidate>
+        <div class="field">
+          <div class="label-row">
+            <label for="coords">G25 coordinates <span class="opt">(scaled)</span></label>
+            <a href="#q-get">How do I get them?</a>
+          </div>
+          <textarea id="coords" name="coords" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="coords-hint coords-error" placeholder="YourName,0.1234,0.1456,0.0234,... (25 values)"></textarea>
+          <p class="hint" id="coords-hint">A name followed by 25 comma-separated numbers. Several lines are averaged.</p>
+          <p class="error" id="coords-error" role="alert" hidden></p>
+        </div>
+
+        <div class="samples" id="samples" hidden>
+          <span class="samples-label" id="samples-label">Or try a population average:</span>
+          <div class="sample-buttons" id="sample-buttons" role="group" aria-labelledby="samples-label"></div>
+        </div>
+
+        <div class="field-grid main-options">
+          <div class="field" id="region-field" hidden>
+            <label for="region-buttons">Map region</label>
+            <select id="region-buttons" aria-describedby="region-hint" autocomplete="off"></select>
+            <p class="hint" id="region-hint"></p>
+          </div>
+
+          <div class="field" id="layer-field" hidden>
+            <span class="field-label" id="layer-label">Show on the map</span>
+            <div class="checks" id="layer-buttons" role="group" aria-labelledby="layer-label" aria-describedby="layer-hint"></div>
+            <p class="hint" id="layer-hint">Some disputed borders are dashed.</p>
+          </div>
+        </div>
+
+        <details class="more-options" id="more-options">
+          <summary><span class="more-title">More options</span> <span class="more-values" id="options-summary"></span></summary>
+          <div class="more-body">
+            <div class="field" id="theme-field" hidden>
+              <span class="field-label" id="theme-label">Colours</span>
+              <div class="choices" id="theme-buttons" role="group" aria-labelledby="theme-label"></div>
+            </div>
+            <div class="field" id="sampleset-field" hidden>
+              <span class="field-label" id="sampleset-label">Dataset</span>
+              <div class="choices" id="sampleset-buttons" role="group" aria-labelledby="sampleset-label" aria-describedby="sampleset-hint"></div>
+              <p class="hint" id="sampleset-hint">Two separate collections of population averages. If unsure, keep the first.</p>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="map-name">Name on the map <span class="opt">(optional)</span></label>
+                <input id="map-name" name="name" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Taken from your line">
+              </div>
+              <div class="field">
+                <label for="max-distance">Maximum distance</label>
+                <select id="max-distance" name="maxDistance" aria-describedby="max-hint" autocomplete="off">
+                  <option value="0.05">0.05 (maximum contrast)</option>
+                  <option value="0.07">0.07 (high contrast)</option>
+                  <option value="0.1" selected>0.10 (default)</option>
+                  <option value="0.15">0.15 (isolated ancestries)</option>
+                  <option value="0.2">0.20 (distant regions)</option>
+                  <option value="0.3">0.30 (world map)</option>
+                </select>
+              </div>
+            </div>
+            <p class="hint" id="max-hint">Where the colour scale ends. Choose a larger distance if most of the map has the farthest colour, and a smaller one if everything looks close.</p>
+          </div>
+        </details>
+
+        <p class="hint" id="redraw-hint" hidden>If you change an option, the map below is drawn again.</p>
+
+        <div class="submit-row">
+          <button class="button" id="create-button" type="submit">Create map</button>
+          <p class="status" id="status" data-state="idle"><span id="status-text" role="status" aria-live="polite">Loading the map engine...</span><span class="status-time" id="status-time" aria-hidden="true"></span></p>
+          <div class="progress" id="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+        </div>
+        <noscript><p class="error">This tool runs in your browser and needs JavaScript. Please enable it and reload the page.</p></noscript>
+      </form>
+
+      <div class="result-area" id="result-area">
+        <div class="notice" id="file-notice" hidden>
+          <p>Browsers do not run the map engine on a page opened from the disk. Please open this page through its web address, or through a local web server such as <code>python -m http.server</code>.</p>
+        </div>
+
+        <div class="result" id="result" hidden>
+          <figure class="figure">
+            <div class="zoom">
+              <div class="map-toolbar">
+                <button type="button" class="button-outline tool-button" id="sources-toggle">Show populations</button>
+                <div class="zoom-controls" role="group" aria-label="Zoom">
+                  <button type="button" class="zoom-reset" id="zoom-reset" title="Show the whole map" hidden>Reset zoom</button>
+                  <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+                  <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+                </div>
+              </div>
+              <div class="zoom-frame" id="zoom-frame" tabindex="0" role="group" aria-label="Your map, zoomable" aria-describedby="result-hint">
+                <img id="result-img" alt="" draggable="false">
+                <svg class="sources-overlay" id="sources-overlay" aria-hidden="true" hidden></svg>
+              </div>
+              <div class="source-card" id="source-card" role="dialog" aria-labelledby="source-card-name" hidden>
+                <button type="button" class="source-card-close" id="source-card-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+                <p class="source-card-name" id="source-card-name"></p>
+                <p class="source-card-meta" id="source-card-meta"></p>
+                <code class="source-card-g25" id="source-card-g25"></code>
+                <div class="source-card-actions">
+                  <button type="button" class="button-outline" id="source-card-copy">Copy G25</button>
+                </div>
+              </div>
+            </div>
+            <figcaption id="result-caption"></figcaption>
+          </figure>
+
+          <div class="result-actions">
+            <a class="button action-button" id="download" href="#" download>Download map</a>
+            <button type="button" class="button-outline action-button" id="copy-map" hidden>Copy map</button>
+            <button type="button" class="button-outline action-button" id="save-view" hidden>Download zoomed view</button>
+          </div>
+          <p class="hint result-hint" id="result-hint"></p>
+
+          <section class="nearest" id="nearest" aria-labelledby="nearest-title">
+            <div class="nearest-head">
+              <div>
+                <h2 id="nearest-title">Closest populations</h2>
+                <p class="hint">A lower distance means more similar.</p>
+              </div>
+              <button type="button" class="button-outline tool-button" id="copy-nearest">Copy list</button>
+            </div>
+            <table class="data-table" id="nearest-table" aria-labelledby="nearest-title">
+              <thead>
+                <tr><th scope="col" class="num">#</th><th scope="col">Population</th><th scope="col" class="num">Distance</th></tr>
+              </thead>
+              <tbody id="nearest-body"></tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">Examples</h2>
+      <div class="section-body">
+        <p class="lead">Select a map to open it in full size.</p>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <section class="section" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Questions</h2>
+      <div class="section-body faq">
+        <details id="q-get">
+          <summary>How do I get my coordinates?</summary>
+          <p>Send the raw data file of a DNA test (for example AncestryDNA, 23andMe, MyHeritage or FamilyTreeDNA) to a G25 service such as <a href="https://g25requests.app/" target="_blank" rel="noopener">g25requests.app</a>, and paste the <strong>scaled</strong> coordinates it returns: one line with a name and 25 numbers. Global25 (G25), from the Eurogenes project by Davidski, summarises DNA as 25 numbers. This site is not affiliated with any of these services.</p>
+        </details>
+        <details id="q-colours">
+          <summary>What do the colours and numbers mean?</summary>
+          <p>Each place is coloured by how close its native population is to your coordinates. The scale under the map shows which colour means close. The numbers are genetic distances. As a rough guide, below 0.02 is a very close match, around 0.05 is typical between different parts of Europe, and 0.10 or more is far apart.</p>
+        </details>
+        <details id="q-scale">
+          <summary>Why is my map almost all one colour?</summary>
+          <p>The maximum distance does not suit your coordinates. If almost everything has the farthest colour, choose a larger maximum distance under More options (world maps use 0.30 automatically). If almost everything looks close, choose a smaller one.</p>
+        </details>
+        <details id="method">
+          <summary>How is the map made?</summary>
+          <p>Your coordinates are compared with every population in the chosen dataset. Each population has a place in its home region, which you can see with "Show populations". The areas between these places are estimated from the populations around them, with a method called kriging. Diaspora and outlier groups are left off the map, but can appear in the list of closest populations.</p>
+        </details>
+        <details id="q-upload">
+          <summary>Is anything uploaded?</summary>
+          <p>No. The map is computed in your browser, so your coordinates stay on your device. The site has no accounts, cookies or analytics. Your browser remembers your choice of light or dark mode. It also keeps your last coordinates in this tab, so that you do not have to paste them again in the other tools. They are deleted when you close the tab or press Clear. The map engine (Pyodide) is downloaded from jsDelivr and never gets your coordinates.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="references" aria-labelledby="references-title">
+      <h2 id="references-title">Data and credits</h2>
+      <div class="section-body">
+        <ul class="credits">
+          <li>Population averages: Advanced Moriopoulos (Moriopoulos Collection) and Makedonas G25, in the Global25 system by Davidski (Eurogenes).</li>
+          <li>Land, borders and shaded relief: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, public domain.</li>
+          <li>Map engine: <a href="https://pyodide.org/" target="_blank" rel="noopener">Pyodide</a> with NumPy, SciPy and Matplotlib. Interpolation by ordinary kriging (G. Matheron, 1963), with the same results as PyKrige. Lettering in Inter (SIL Open Font License).</li>
+        </ul>
+        <p class="disclaimer">The map only shows genetic similarity to modern populations. It does not tell you your nationality or identity, and it says nothing about health.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Made by XORPDE<span id="legal-links" hidden></span></p>
+    </div>
+  </footer>
+</body>
+</html>
