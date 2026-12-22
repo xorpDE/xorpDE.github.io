@@ -833,7 +833,6 @@
 
   function syncOptions() {
     const parts = [];
-    if (THEMES.length > 1) parts.push(`${THEMES.find((t) => t.key === theme).label} colours`);
     if (SAMPLE_SETS.length > 1) parts.push(sampleSetLabel(sampleSet));
     parts.push(`max distance ${(Number(ui.maxDistance.value) || 0.1).toFixed(2)}`);
     if (ui.name.value.trim()) parts.push(`name "${clip(ui.name.value.trim())}"`);

@@ -361,14 +361,14 @@
 
   function imageOf() {
     const ghost = current.ghost, res = ghost ? ghost.result : current.result, colors = colorsFor(sources.groups);
+    const closest = (title, f) => ({ title, items: dists.filter((d) => f(d.ref)).slice(0, 5).map((d) => [d.ref.display.replace(/\s*\(n=\d+\)$/i, ""), d.dist.toFixed(4)]) });
     return {
       file: ghost ? "pre-slavic-profile" : "balkan-ancestry",
       title: current.label,
       sub: $("admixSub").textContent,
       rows: (ghost ? ghost.groups : sources.groups).map((g) => ({ name: groupName(g), value: (res.shares[g] * 100).toFixed(1) + "%", share: res.shares[g], ...colors[g] })),
       fit: "Fit distance " + res.distance.toFixed(5),
-      listTitle: `Closest ${ghost ? "ancient" : "modern"} populations`,
-      list: dists.filter((d) => (ghost ? isAncient(d.ref) : isModern(d.ref))).slice(0, 5).map((d) => [d.ref.display, d.dist.toFixed(4)]),
+      lists: [closest("Closest modern", isModern), closest("Closest ancient", isAncient)],
     };
   }
 

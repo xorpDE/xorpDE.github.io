@@ -466,6 +466,18 @@
     goTo(v);
     showPlot();
   }
+  // Close enough to read the names around your samples, far enough to keep about 30 other populations in the picture.
+  function zoomToUsers() {
+    if (!users.length) return;
+    const v = fit(users);
+    const reach = points.filter((pt) => !pt.ancient || showAncient)
+      .map(({ p }) => Math.min((W / 2 - 50) / Math.max(Math.abs(p[dimX] - v.cx), 1e-9), (H / 2 - 50) / Math.max(Math.abs(p[dimY] - v.cy), 1e-9)))
+      .sort((a, b) => b - a);
+    const near = Math.max(fitScale * NAMES_FROM * 1.05, Math.min(fitScale * 6, reach[29]));
+    v.scale = Math.min(near, Math.max(fitScale, v.scale * 0.75));
+    goTo(v);
+    showPlot();
+  }
   // Scrolls to the plot when most of it is outside the screen.
   function showPlot() {
     const r = wrap.getBoundingClientRect(), seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
@@ -479,7 +491,8 @@
     else $("coordInput").removeAttribute("aria-invalid");
   }
   function summarize() {
-    $("closest").hidden = !users.length;
+    $("closest").hidden = $("zoomYou").hidden = !users.length;
+    $("zoomYou").textContent = users.length > 1 ? "Zoom to your samples" : "Zoom to your sample";
     if (!users.length) { $("plotStatus").textContent = "No samples on the plot."; return; }
     const shown = points.filter((pt) => !pt.ancient || showAncient);
     const lists = users.map((u) => shown.map((pt) => ({ pt, d: Math.sqrt(pt.v.reduce((t, x, k) => t + (x - u.coords[k]) ** 2, 0)) }))
@@ -604,6 +617,7 @@
     $("findInput").addEventListener("input", find);
     $("findInput").addEventListener("keydown", (e) => { if (e.key === "Enter" && hits.size) { e.preventDefault(); e.target.blur(); zoomToFound(); } });
     $("findZoom").addEventListener("click", zoomToFound);
+    $("zoomYou").addEventListener("click", zoomToUsers);
     $("resetView").addEventListener("click", resetView);
     $("zoomIn").addEventListener("click", () => zoomAt(1.4, W / 2, H / 2));
     $("zoomOut").addEventListener("click", () => zoomAt(1 / 1.4, W / 2, H / 2));

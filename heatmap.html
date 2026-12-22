@@ -28,9 +28,9 @@
       } catch (e) {}
     })(document.documentElement);
   </script>
-  <link rel="stylesheet" href="heatmap-styles.css?v=20261222z">
-  <script src="heatmap-config.js?v=20261222zd" defer></script>
-  <script src="heatmap-app.js?v=20261222zd" defer></script>
+  <link rel="stylesheet" href="heatmap-styles.css?v=20261222zi">
+  <script src="heatmap-config.js?v=20261222zl" defer></script>
+  <script src="heatmap-app.js?v=20261222zi" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#create">Skip to the map tool</a>
@@ -86,13 +86,14 @@
           </div>
         </div>
 
+        <div class="field" id="theme-field" hidden>
+          <span class="field-label" id="theme-label">Colours</span>
+          <div class="choices" id="theme-buttons" role="group" aria-labelledby="theme-label"></div>
+        </div>
+
         <details class="more-options" id="more-options">
           <summary><span class="more-title">More options</span> <span class="more-values" id="options-summary"></span></summary>
           <div class="more-body">
-            <div class="field" id="theme-field" hidden>
-              <span class="field-label" id="theme-label">Colours</span>
-              <div class="choices" id="theme-buttons" role="group" aria-labelledby="theme-label"></div>
-            </div>
             <div class="field" id="sampleset-field" hidden>
               <span class="field-label" id="sampleset-label">Dataset</span>
               <div class="choices" id="sampleset-buttons" role="group" aria-labelledby="sampleset-label" aria-describedby="sampleset-hint"></div>

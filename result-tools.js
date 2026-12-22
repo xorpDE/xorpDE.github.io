@@ -12,13 +12,12 @@
     return notes.join(" ");
   }
 
-  // result: { title, sub, rows: [{ name, value, share, color, dark, part }], fit, listTitle, list: [[name, value]] }
+  // result: { title, sub, rows: [{ name, value, share, color, dark }], fit, lists: [{ title, items: [[name, value]] }] }. Two lists are drawn side by side.
   function draw(result) {
     const W = 1200, PAD = 64, R = W - PAD, S = 2;
-    const rows = result.rows, list = result.list || [];
-    const rowHeight = (r) => (r.part ? 54 : 82);
-    const listTop = 288 + rows.reduce((sum, r) => sum + rowHeight(r), 0) + 16;
-    const footTop = listTop + (list.length ? 88 + list.length * 46 : 0);
+    const rows = result.rows, lists = result.lists || [], ROW = 82, GAP = 56;
+    const listTop = 288 + rows.length * ROW + 16;
+    const footTop = listTop + (lists.length ? 88 + Math.max(...lists.map((l) => l.items.length)) * 46 : 0);
     const canvas = document.createElement("canvas"), g = canvas.getContext("2d");
     canvas.width = W * S; canvas.height = (footTop + 92) * S;
     g.scale(S, S);
@@ -39,7 +38,7 @@
     text(result.title, PAD, 78, 50, 700, ink, "left", R - PAD);
     text(result.sub, PAD, 130, 26, 400, muted, "left", R - PAD);
 
-    const main = rows.filter((r) => !r.part && r.share > 0), total = main.reduce((sum, r) => sum + r.share, 0) || 1;
+    const main = rows.filter((r) => r.share > 0), total = main.reduce((sum, r) => sum + r.share, 0) || 1;
     g.save();
     g.beginPath(); g.roundRect(PAD, 172, R - PAD, 84, 16); g.clip();
     let x = PAD;
@@ -51,26 +50,26 @@
     });
     g.restore();
 
-    let y = 288;
-    rows.forEach((r) => {
-      const left = r.part ? PAD + 32 : PAD, thick = r.part ? 7 : 12;
-      const nameY = y + (r.part ? 14 : 24), trackY = y + (r.part ? 32 : 50);
-      text(r.name, left, nameY, r.part ? 24 : 30, r.part ? 400 : 600, r.part ? muted : ink);
-      text(r.value, R, nameY, r.part ? 25 : 34, r.part ? 600 : 700, r.part ? muted : ink, "right");
-      g.fillStyle = css("--surface-2"); g.beginPath(); g.roundRect(left, trackY, R - left, thick, thick / 2); g.fill();
-      if (r.share > 0) { g.fillStyle = paint(r.color); g.beginPath(); g.roundRect(left, trackY, Math.max(thick, (R - left) * r.share), thick, thick / 2); g.fill(); }
-      y += rowHeight(r);
+    rows.forEach((r, i) => {
+      const y = 288 + i * ROW;
+      text(r.name, PAD, y + 24, 30, 600, ink);
+      text(r.value, R, y + 24, 34, 700, ink, "right");
+      g.fillStyle = css("--surface-2"); g.beginPath(); g.roundRect(PAD, y + 50, R - PAD, 12, 6); g.fill();
+      if (r.share > 0) { g.fillStyle = paint(r.color); g.beginPath(); g.roundRect(PAD, y + 50, Math.max(12, (R - PAD) * r.share), 12, 6); g.fill(); }
     });
-    if (list.length) {
+    if (lists.length) {
       line(listTop);
-      text(result.listTitle, PAD, listTop + 46, 28, 700, ink);
-      list.forEach(([name, value], i) => {
-        const at = listTop + 96 + i * 46;
-        text(`${i + 1}. ${name}`, PAD, at, 26, 400, ink, "left", R - PAD - 160);
-        text(value, R, at, 26, 600, muted, "right");
+      const width = (R - PAD - GAP * (lists.length - 1)) / lists.length;
+      lists.forEach((l, k) => {
+        const left = PAD + k * (width + GAP), right = left + width;
+        text(l.title, left, listTop + 46, 28, 700, ink, "left", width);
+        l.items.forEach(([name, value], i) => {
+          const at = listTop + 96 + i * 46;
+          text(`${i + 1}. ${name}`, left, at, 24, 400, ink, "left", width - 104);
+          text(value, right, at, 24, 600, muted, "right");
+        });
       });
-    }
-    line(footTop);
+    }    line(footTop);
     text(result.fit, PAD, footTop + 48, 24, 400, muted);
     text("xorpde.github.io", R, footTop + 48, 24, 600, muted, "right");
     return canvas;

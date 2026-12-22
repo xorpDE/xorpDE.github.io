@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="site.css?v=20261222z">
   <script src="site.js?v=20261222z" defer></script>
   <script src="balkan-data.js?v=20261222z" defer></script>
-  <script src="pca.js?v=20261222z" defer></script>
+  <script src="pca.js?v=20261222zi" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#plot">Skip to the plot</a>
@@ -87,6 +87,7 @@
         <button type="button" class="mode-btn" data-axes="2" aria-pressed="false">PC3 and PC4</button>
       </div>
       <label class="check"><input type="checkbox" id="showAncient" checked> Ancient populations</label>
+      <button type="button" class="copy-btn" id="zoomYou" hidden>Zoom to your sample</button>
       <input type="search" class="plot-find" id="findInput" aria-label="Find a population on the plot" aria-describedby="findStatus" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Find a population or country">
     </div>
     <p class="find-box" id="findBox" hidden><span id="findStatus" role="status"></span> <button type="button" class="chip" id="findZoom" hidden>Zoom to them</button></p>

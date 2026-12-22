@@ -4,7 +4,7 @@ Updated 22 December 2026.
 
 ## What the calculator estimates
 
-The calculator estimates shares of twelve early groups from scaled Global25 coordinates. The European hunter-gatherer row combines western and eastern. Yamnaya has a row of its own, with its makeup listed below it. Other later populations are used in the fit but are split into the early groups.
+The calculator estimates shares of twelve early groups from scaled Global25 coordinates. Yamnaya has a row of its own. Other later populations are used in the fit but are split into the early groups.
 
 The result describes how samples fit together in coordinate space. It cannot establish an individual's descent, dates of migration or the routes by which ancestry arrived.
 
@@ -45,43 +45,44 @@ A group in this table that gets less than 1.5% is removed and the rest is fitted
 
 ### Later populations as stepping stones
 
-Present-day West Eurasians descend from the first eight groups through later populations. The solver therefore fits all groups together with seven later ones: early Balkan farmers, later Balkan and Danube farmers, Globular Amphora, Yamnaya, Copper Age Anatolia, Bronze Age Anatolia and Kura-Araxes. Each later group is split into the first eight groups by its own fit, and those parts are added up. An eighth later source, people with an Indus Valley profile from Shahr-i Sokhta and Gonur Tepe, is split into all twelve.
+Present-day West Eurasians descend from the first eight groups through later populations. The solver therefore fits all groups together with seven later ones: early Balkan farmers, later Balkan and Danube farmers, Globular Amphora, Yamnaya, Copper Age Anatolia, Bronze Age Anatolia and Kura-Araxes. Each later group except Yamnaya is split into the first eight groups by its own fit, and those parts are added up. An eighth later source, people with an Indus Valley profile from Shahr-i Sokhta and Gonur Tepe, is split into all twelve.
 
-Two additions change how that split is made:
-
-- **Yamnaya** is split through the parents published by Lazaridis et al. (2025): 73.7% Sredni Stog (five sites) and 26.3% Remontnoye. Each parent is fitted separately.
-- **Çatalhöyük** (30 individuals) is fitted as a second Anatolian source and counted as Anatolian Neolithic Farmer. The other Anatolian samples are from the northwest, so farmer ancestry from central Anatolia was partly being shown as Levantine.
+**Çatalhöyük** (30 individuals) is fitted as a second Anatolian source and counted as Anatolian Neolithic Farmer. The other Anatolian samples are from the northwest, so farmer ancestry from central Anatolia was partly being shown as Levantine.
 
 The solver minimizes Euclidean distance in 25 scaled coordinates under nonnegative weights summing to one. Displayed shares are rounded to tenths by largest remainder. The page flags distance over 0.05 and withholds percentages over 0.09. These limits are practical and have not been calibrated. The upper one was 0.15 before.
 
 ## Results across examples
 
-| Input | Anatolian | Yamnaya | Western + eastern HG | Caucasus | Zagros | Levantine | Distance |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Albanian | 58.2 | 31.1 | 3.6 + 0.6 | 2.6 | 2.2 | 1.7 | 0.0176 |
-| Greek | 54.9 | 27.1 | 2.6 + 0.5 | 5.0 | 4.2 | 5.6 | 0.0162 |
-| Macedonian | 53.0 | 35.0 | 3.8 + 0.7 | 2.1 | 1.7 | 3.7 | 0.0212 |
-| Bulgarian | 46.4 | 39.0 | 4.9 + 0.6 | 1.8 | 1.5 | 5.6 | 0.0272 |
-| Serb | 43.9 | 45.1 | 7.4 + 0.8 | 0.0 | 0.0 | 2.8 | 0.0347 |
-| Romanian | 44.9 | 42.9 | 5.5 + 0.7 | 0.5 | 0.4 | 4.8 | 0.0302 |
-| Croat | 41.2 | 44.0 | 10.1 + 4.7 | 0.0 | 0.0 | 0.0 | 0.0401 |
+| Input | Anatolian | Yamnaya | Western HG | Eastern HG | Caucasus | Zagros | Levantine | Distance |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Albanian | 58.5 | 31.3 | 3.6 | 0.0 | 2.7 | 2.2 | 1.7 | 0.0176 |
+| Greek | 55.2 | 27.2 | 2.7 | 0.0 | 5.1 | 4.2 | 5.6 | 0.0162 |
+| Macedonian | 53.4 | 35.2 | 3.9 | 0.0 | 2.1 | 1.7 | 3.7 | 0.0212 |
+| Bulgarian | 46.7 | 39.4 | 4.9 | 0.0 | 1.8 | 1.5 | 5.7 | 0.0272 |
+| Serb | 44.3 | 45.5 | 7.4 | 0.0 | 0.0 | 0.0 | 2.8 | 0.0347 |
+| Romanian | 45.8 | 43.7 | 5.6 | 0.0 | 0.0 | 0.0 | 4.9 | 0.0302 |
+| Croat | 41.2 | 44.1 | 10.0 | 4.7 | 0.0 | 0.0 | 0.0 | 0.0401 |
 
-Siberian shares of 0.1 to 0.3 are omitted.
+Shares below 1% are left out and the others scaled to 100%, because such small amounts are below the error of the method. Among 551 averages of present-day populations this left out 2.5% at most (Chechen), and no remaining share moved by more than 1.9 points. The fit distance is that of the full mix.
+
+Western and eastern hunter-gatherers were one row before. In the Balkan examples except the Croat average, the eastern part is below 1%, because Yamnaya already contains it. The split is less certain where the eastern part is larger: with noise of 0.003 added to each coordinate, the Croat eastern share ranged from about 1 to 11% and the western one from 8.5 to 11.4%.
 
 ### Why Yamnaya has its own row
 
-Earlier versions counted Yamnaya under the early groups it came from. About 12% of it is Anatolian in this calculator, so the Anatolian row of a Macedonian average read 57.1% instead of 53.0%. The fit is the same, but the higher number could not be compared with models that list Yamnaya. [Wikipedia](https://en.wikipedia.org/wiki/Western_Steppe_Herders) gives about 14% Anatolian farmer ancestry for Yamnaya.
+Earlier versions counted Yamnaya under the early groups it came from. About 12% of it is Anatolian in this calculator, so the Anatolian row of a Macedonian average read 57.1% instead of 53.0% (both before the 1% rule). The fit is the same, but the higher number could not be compared with models that list Yamnaya. [Wikipedia](https://en.wikipedia.org/wiki/Western_Steppe_Herders) gives about 14% Anatolian farmer ancestry for Yamnaya. The Southern Arc study, with other references, gives about 3% Anatolian and 3.5% Levantine, so the size of this part is uncertain.
+
+[Haak et al. (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5048219/) model present-day Europeans in the same way, as a mix of western hunter-gatherers, early farmers and Yamnaya, although they describe Yamnaya itself as a mixture.
 
 [ExploreYourDNA](https://www.exploreyourdna.com/population/macedonian) also uses G25, with fewer sources. Its averages may come from different people:
 
 | Population | Anatolian here | Anatolian there | Yamnaya here | Yamnaya there |
 |---|---:|---:|---:|---:|
-| Macedonian | 53.0 | 52.4 | 35.0 | 43.2 |
-| Albanian | 58.2 | 61.4 | 31.1 | 37.2 |
-| Bulgarian | 46.4 | 52.8 | 39.0 | 42.4 |
-| Serb | 43.9 | 49.6 | 45.1 | 43.4 |
-| Croat | 41.2 | 43.2 | 44.0 | 44.4 |
-| Spanish | 54.5 | 56.4 | 29.2 | 29.2 |
+| Macedonian | 53.4 | 52.4 | 35.2 | 43.2 |
+| Albanian | 58.5 | 61.4 | 31.3 | 37.2 |
+| Bulgarian | 46.7 | 52.8 | 39.4 | 42.4 |
+| Serb | 44.3 | 49.6 | 45.5 | 43.4 |
+| Croat | 41.2 | 43.2 | 44.1 | 44.4 |
+| Spanish | 55.2 | 56.4 | 29.6 | 29.2 |
 | Lithuanian | 28.5 | 28.7 | 45.6 | 43.1 |
 
 With noise of 0.003 added to each coordinate, the middle 90% of Macedonian results were 49.9 to 56.4% Anatolian and 30.2 to 37.1% Yamnaya.
@@ -118,6 +119,8 @@ These three tests were run before the two additions below.
 
 ### Yamnaya through its parents
 
+Earlier versions split Yamnaya through its published parents, 73.7% Sredni Stog and 26.3% Remontnoye. The page no longer does this.
+
 | Yamnaya | Anatolian | Western HG | Eastern HG | Caucasus | Zagros |
 |---|---:|---:|---:|---:|---:|
 | Fitted directly | 9.7 | 0.0 | 59.7 | 29.3 | 1.4 |
@@ -152,17 +155,17 @@ Results from the page, with Yamnaya as its own row:
 
 | Population | Largest shares | Distance |
 |---|---|---:|
-| Turkish | Anatolian 43.4, Yamnaya 20.0, Caucasus 11.5, Zagros 11.3, Siberian 5.1, East Asian 2.5 | 0.0105 |
-| Moroccan Arab | Anatolian 30.0, North African 26.9, Levantine 19.6, Sub-Saharan African 12.3, Yamnaya 6.7 | 0.0176 |
-| Mexican | Native American 45.5, Anatolian 26.6, Yamnaya 13.7, Sub-Saharan African 3.9 | 0.0083 |
-| Puerto Rican | Anatolian 40.2, Yamnaya 18.0, Native American 14.1, Sub-Saharan African 10.7 | 0.0132 |
-| Kazakh | Siberian 46.8, Yamnaya 17.9, East Asian 16.4, Anatolian 12.4 | 0.0214 |
-| Punjabi Jat Sikh | Zagros 30.6, Ancient South Asian 30.4, Yamnaya 25.1 | 0.0140 |
+| Turkish | Anatolian 43.4, Yamnaya 20.1, Caucasus 11.5, Zagros 11.3, Siberian 5.1, East Asian 2.5 | 0.0105 |
+| Moroccan Arab | Anatolian 30.3, North African 27.2, Levantine 19.8, Sub-Saharan African 12.4, Yamnaya 6.7 | 0.0176 |
+| Mexican | Native American 46.0, Anatolian 26.9, Yamnaya 13.8, Sub-Saharan African 3.9 | 0.0083 |
+| Puerto Rican | Anatolian 40.4, Yamnaya 18.1, Native American 14.1, Sub-Saharan African 10.8 | 0.0132 |
+| Kazakh | Siberian 47.0, Yamnaya 18.0, East Asian 16.6, Anatolian 12.4 | 0.0214 |
+| Punjabi Jat Sikh | Zagros 30.9, Ancient South Asian 30.7, Yamnaya 25.3 | 0.0140 |
 
-[Gravel et al. (2013)](https://arxiv.org/abs/1306.4021) used whole genomes instead of G25 and estimated Native American ancestry of 48% in Mexicans, 25% in Colombians and 13% in Puerto Ricans. The calculator gives 45.5, 30.6 and 14.1 for the G25 averages. The people sampled are not necessarily the same.
+[Gravel et al. (2013)](https://arxiv.org/abs/1306.4021) used whole genomes instead of G25 and estimated Native American ancestry of 48% in Mexicans, 25% in Colombians and 13% in Puerto Ricans. The calculator gives 46.0, 30.7 and 14.1 for the G25 averages. The people sampled are not necessarily the same.
 ### Known limits
 
-- The western and eastern split depends on how Yamnaya is divided, so it is less certain than the hunter-gatherer total.
+- Eastern hunter-gatherer and Yamnaya shares can trade several percent. Most eastern ancestry in Europeans is counted under Yamnaya.
 - Baltic, northern Slavic and Arabian populations still fit roughly.
 - Papuans, Polynesians, Central African foragers and Yakuts are not covered and are withheld.
 - Several points of uncertainty remain in every share.

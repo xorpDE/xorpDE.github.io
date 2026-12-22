@@ -8,7 +8,6 @@ const average = (r) => {
 const refs = hunterReferences.map(average), later = hunterNear.map(average), world = hunterWorld.map(average), indus = average(hunterIndus);
 // Yamnaya is the one later group with a row of its own.
 const groups = refs.concat(hunterWorldGroups, { label: "Steppe Herder (Yamnaya)", color: "#38bdf8" }), STEPPE = groups.length - 1;
-const WEST = 1, EAST = 2;
 const dot = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
 
 // Nonnegative weights with sum 1 and the smallest distance: move weight between
@@ -33,14 +32,12 @@ function fit(target, vectors = refs.map((r) => r.coords)) {
 }
 
 // Present-day people descend from the earliest groups through later ones. Fitting the later groups
-// alongside the earliest follows the coordinates much better; each later group is then split into
-// the earliest ones by its own fit.
+// alongside the earliest follows the coordinates much better; each later group except Yamnaya is
+// then split into the earliest ones by its own fit.
 const early = refs.map((r) => r.coords).concat([centralAnatolia.coords]);
 const toGroups = (w) => refs.map((_, i) => w[i] + (i === 0 ? w[refs.length] : 0));
 const split = (coords) => toGroups(fit(coords, early).weights);
-// Yamnaya fits the earliest groups poorly, so it is split through its two published parents, which fit better.
-const parents = yamnayaParents.map((p) => ({ ...average(p), makeup: split(average(p).coords) }));
-const makeup = later.map((r) => (r.label === "Yamnaya" ? refs.map((_, i) => parents.reduce((s, p) => s + p.share * p.makeup[i], 0)) : split(r.coords)));
+const makeup = later.map((r) => split(r.coords));
 
 // Everything the target is fitted with, and how each source counts towards the groups.
 const only = (g) => groups.map((_, i) => (i === g ? 1 : 0));
@@ -63,7 +60,7 @@ function estimate(target) {
     dropped.add(small);
   }
 }
-// Allocate tenths so the rows sum to 100.0 and a split matches its parent.
+// Allocate tenths so the rows sum to 100.0.
 function apportion(weights, total = 1000) {
   const sum = weights.reduce((a, b) => a + b, 0);
   if (!sum) return weights.map(() => 0);
@@ -84,8 +81,8 @@ const make = (tag, className, text) => {
 };
 const pct = (units) => (units / 10).toFixed(1) + "%";
 
-function row(label, color, units, className = "") {
-  const node = make("div", `share ${className}`.trim());
+function row(label, color, units) {
+  const node = make("div", "share");
   node.style.setProperty("--c", color);
   node.style.setProperty("--w", `${units / 10}%`);
   const track = make("div", "share-track");
@@ -98,19 +95,11 @@ const isLight = (color) => {
   const [red, green, blue] = color.match(/\w\w/g).map((h) => parseInt(h, 16));
   return red * 0.3 + green * 0.6 + blue * 0.1 > 130;
 };
-// Western and eastern hunter-gatherers are fitted separately and shown as one group with two parts.
-// Yamnaya is shown with the early groups it came from.
-const steppeMakeup = makeup[later.findIndex((r) => r.label === "Yamnaya")];
+// Shares below 1% are smaller than the error of the method, so they are left out and the others scaled to 100%.
+const SMALLEST_SHOWN = 0.01;
 function summarize(weights) {
-  const all = groups.map((r, i) => ({ label: r.label, color: r.color, weight: weights[i] }));
-  all[WEST] = { label: "European Hunter-Gatherer", color: "#8b5cf6", weight: weights[WEST] + weights[EAST], split: true };
-  all.splice(EAST, 1);
+  const all = groups.map((r, i) => ({ label: r.label, color: r.color, weight: weights[i] < SMALLEST_SHOWN ? 0 : weights[i] }));
   apportion(all.map((g) => g.weight)).forEach((u, i) => { all[i].units = u; });
-  const europe = all[WEST], [w, e] = apportion([weights[WEST], weights[EAST]], europe.units);
-  europe.parts = [{ label: "Western", color: refs[WEST].color, units: w }, { label: "Eastern", color: refs[EAST].color, units: e }].filter((p) => p.units);
-  const steppe = all[all.length - 1];
-  steppe.split = true;
-  steppe.parts = apportion(steppeMakeup, steppe.units).map((u, i) => ({ label: refs[i].label, color: refs[i].color, units: u })).filter((p) => p.units).sort((a, b) => b.units - a.units);
   return all;
 }
 function segments(present) {
@@ -123,10 +112,11 @@ function segments(present) {
 }
 
 const MEANINGS = {
-  "Steppe Herder (Yamnaya)": "Bronze Age herders from the steppe north of the Black and Caspian Seas. Their descendants spread across Europe and much of Asia. The smaller rows show the early groups the Yamnaya came from.",
+  "Steppe Herder (Yamnaya)": "Bronze Age herders from the steppe north of the Black and Caspian Seas. Their descendants spread across Europe and much of Asia. They were a mix of hunter-gatherers from Eastern Europe and the Caucasus with some farmers. All of that is counted in this row.",
   "Anatolian Neolithic Farmer": "the first farmers of what is now Turkey. Their descendants brought farming to Europe.",
-  "European Hunter-Gatherer": "the people of Europe before farming. The western part uses samples from Britain, Ireland, France, Belgium and Luxembourg, the eastern part samples from Russia. What came with the Yamnaya is listed under them.",
-  "Caucasus Hunter-Gatherer": "hunter-gatherers from what is now Georgia. In Europe most of this ancestry came with the Yamnaya and is listed under them. This row is the rest, for example from Anatolia.",
+  "Western Hunter-Gatherer": "the people of Western and Central Europe before farming. The samples are from Britain, Ireland, France, Belgium and Luxembourg.",
+  "Eastern Hunter-Gatherer": "the people of what is now Russia before farming. The Yamnaya got much of their ancestry from them, and that part is counted in the Yamnaya row. This row is the rest, and the two can trade several percent.",
+  "Caucasus Hunter-Gatherer": "hunter-gatherers from what is now Georgia. In Europe most of this ancestry came with the Yamnaya and is counted in their row. This row is the rest, for example from Anatolia.",
   "Zagros Neolithic Farmer": "early farmers from the Zagros Mountains in western Iran. They are related to the Caucasus hunter-gatherers, so the two can trade a few percent.",
   "Levantine Neolithic Farmer": "early farmers from what is now Jordan and Israel.",
   "North African Hunter-Gatherer": "hunter-gatherers from Taforalt in Morocco.",
@@ -143,8 +133,9 @@ function render(name, { weights, distance }) {
   const fitLevel = distance > 0.05 ? "rough" : distance <= 0.025 ? "close" : "fair";
   shown = { name, present, distance, fitText: { rough: "Rough fit", close: "Close fit", fair: "Fair fit" }[fitLevel] };
   el("name").textContent = name;
-  el("rows").replaceChildren(...present.flatMap((g) => [row(g.label, g.color, g.units), ...(g.split ? g.parts.map((p) => row(p.label, p.color, p.units, "is-part")) : [])]));
+  el("rows").replaceChildren(...present.map((g) => row(g.label, g.color, g.units)));
   el("bar").replaceChildren(...segments(present));
+  el("steppeNote").hidden = !present.some((g) => g.label === groups[STEPPE].label && g.units >= 100);
   el("fit").textContent = shown.fitText;
   el("fit").dataset.fit = fitLevel;
   el("warning").hidden = fitLevel !== "rough";
@@ -157,16 +148,12 @@ function render(name, { weights, distance }) {
 }
 function resultText() {
   const lines = [shown.name, "Hunter-Gatherer & Farmer", ""];
-  for (const g of shown.present) {
-    lines.push(`${pct(g.units)} ${g.label}`);
-    if (g.split) g.parts.forEach((p) => lines.push(`  ${pct(p.units)} ${p.label}`));
-  }
+  for (const g of shown.present) lines.push(`${pct(g.units)} ${g.label}`);
   return lines.concat("", `Fit distance ${shown.distance.toFixed(4)} (${shown.fitText.toLowerCase()})`, "Made with xorpde.github.io/hunter.html").join("\n");
 }
 const picture = () => ({
   file: "hunter-gatherer-farmer", title: shown.name, sub: "Hunter-Gatherer & Farmer",
-  rows: shown.present.flatMap((g) => [g, ...(g.split ? g.parts.map((p) => ({ ...p, part: true })) : [])])
-    .map((g) => ({ name: g.label, value: pct(g.units), share: g.units / 1000, color: g.color, dark: isLight(g.color), part: g.part })),
+  rows: shown.present.map((g) => ({ name: g.label, value: pct(g.units), share: g.units / 1000, color: g.color, dark: isLight(g.color) })),
   fit: `Fit distance ${shown.distance.toFixed(4)}`,
 });
 const list = (id, groups) => el(id).replaceChildren(...groups.map((r) => {
@@ -180,7 +167,6 @@ const members = groups.slice(0, STEPPE).map((g, i) => {
   return { label: g.label, n: parts.reduce((s, r) => s + (r.present ? 0 : r.n), 0), sources: parts.flatMap((r) => r.sources.map((x) => (r.present ? { name: `${x.name} (present-day)` } : x))) };
 });
 list("sources", members);list("later", later.concat(indus));
-list("parents", parents);
 el("count").textContent = members.reduce((s, r) => s + r.n, 0);
 const form = document.querySelector("form"), target = el("target");
 const field = window.XORPDE.coordinateField(target);

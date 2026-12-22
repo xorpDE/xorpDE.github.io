@@ -302,7 +302,8 @@ textarea:focus-visible, input[type="text"]:focus-visible, select:focus-visible {
   .choice[aria-pressed="true"] { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }
 }
 
-#theme-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 30rem; }
+#theme-buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 40rem; }
+@media (max-width: 36rem) { #theme-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #theme-buttons .choice {
   flex-direction: column;
   align-items: stretch;
@@ -320,6 +321,7 @@ textarea:focus-visible, input[type="text"]:focus-visible, select:focus-visible {
 }
 #theme-buttons .choice[data-theme="standard"]::before { content: ""; background: linear-gradient(90deg, #b71126, #d93429, #ed5f3c, #f98e52, #fdb96b, #fedc8c, #fff3ad, #f3fbd4, #dcf1f7, #b6dfec, #8ec2dc, #69a0ca, #4878b6, #384ca0); }
 #theme-buttons .choice[data-theme="bold"]::before { content: ""; background: linear-gradient(90deg, #67000d, #a50f15, #cb181d, #ef3b2c, #fb6a4a, #fc9272, #fcbba1, #c6dbef, #9ecae1, #6baed6, #4292c6, #2171b5, #08519c, #08306b); }
+#theme-buttons .choice[data-theme="rainbow"]::before { content: ""; background: linear-gradient(90deg, #b2182b, #d7301f, #ef5a2a, #f98c3a, #f7bf4a, #dfdc55, #a9d154, #6cc05a, #35ab68, #1f9a85, #2390a8, #2b78b8, #2a5caa, #263f8f); }
 #theme-buttons .choice[data-theme="viridis"]::before { content: ""; background: linear-gradient(90deg, #e7e419, #b8de29, #89d548, #5cc863, #3aba76, #24aa83, #1f998a, #24878e, #2a768e, #32658e, #3b518b, #433d84, #482677, #470e61); }
 
 .more-options { border-block: 1px solid var(--rule); }
