@@ -7,11 +7,11 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1114">
-  <meta name="description" content="Your ancestry as a mix of the earliest hunter-gatherers and farmers of West Eurasia, from your G25 coordinates.">
+  <meta name="description" content="Your ancestry as a mix of early hunter-gatherers, farmers and steppe herders, from your G25 coordinates.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="XORPDE">
   <meta property="og:title" content="Hunter-Gatherer &amp; Farmer">
-  <meta property="og:description" content="Your ancestry as a mix of the earliest hunter-gatherers and farmers of West Eurasia, from your G25 coordinates.">
+  <meta property="og:description" content="Your ancestry as a mix of early hunter-gatherers, farmers and steppe herders, from your G25 coordinates.">
   <meta property="og:image" content="https://xorpde.github.io/hunter-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,8 +31,8 @@
   <script src="site.js?v=20261222z" defer></script>
   <link rel="stylesheet" href="hunter.css?v=20261222za">
   <script defer src="result-tools.js?v=20261222z"></script>
-  <script defer src="hunter-data.js?v=20261222z"></script>
-  <script defer src="hunter.js?v=20261222za"></script>
+  <script defer src="hunter-data.js?v=20261222ze"></script>
+  <script defer src="hunter.js?v=20261222zf"></script>
 </head>
 <body>
 <a class="skip-link" href="#target">Skip to coordinates</a>
@@ -54,7 +54,7 @@
 <main class="wrap">
   <header class="hero">
     <h1>Hunter-Gatherer &amp; Farmer</h1>
-    <p class="subtitle">Your ancestry as a mix of the earliest hunter-gatherers and farmers of West Eurasia.</p>
+    <p class="subtitle">Your ancestry as a mix of early hunter-gatherers, farmers and steppe herders.</p>
   </header>
   <form class="card">
     <div class="label-row">
@@ -84,17 +84,18 @@
     <div class="admix-bar" id="bar" aria-hidden="true"></div>
     <div id="rows"></div>
     <p class="distance-badge"><span class="distance-label">Fit distance</span> <span class="distance-val" id="distance"></span> <span class="distance-label">(lower is better, up to 0.025 is a close fit)</span></p>
-    <p class="result-note" id="warning" hidden>This mix does not match your coordinates well, so do not rely on these shares. It is made for West Eurasian ancestry. Check also that you used the scaled coordinates.</p>
+    <p class="result-note" id="warning" hidden>This mix does not match your coordinates well, so do not rely on these shares. Baltic, Arabian and some Siberian and African groups fit only roughly. Check also that you used the scaled coordinates.</p>
     <details class="info"><summary>What do these mean?</summary><div class="info-body" id="meaning"></div></details>
   </section>
 
   <h2 class="section-title" id="about">About the calculator</h2>
   <section class="about" aria-labelledby="about">
-    <p>The calculator looks for the mix of early and later ancient groups closest to your 25 coordinates, then splits every later group into eight early ones. The percentages describe that mix. They are estimates, can be off by several points, and cannot prove personal ancestry.</p>
-    <p>Yamnaya has no row of its own because it was already a mix. Its part is counted under the hunter-gatherers and farmers it came from, using the parents published by <a href="https://www.nature.com/articles/s41586-024-08531-5" target="_blank" rel="noopener">Lazaridis et al. (2025)</a>: 73.7% Sredni Stog and 26.3% Remontnoye.</p>
+    <p>The calculator looks for the mix of early and later ancient groups closest to your 25 coordinates, then splits the later groups into twelve early ones, except Yamnaya. The percentages describe that mix. They are estimates, can be off by several points, and cannot prove personal ancestry.</p>
+    <p>Native American, Sub-Saharan African, Ancient South Asian and East Asian are shown only from 1.5%, because smaller amounts are mostly noise.</p>
+    <p>Yamnaya has its own row, as in most studies and other calculators. It was already a mix, so the smaller rows below it show the hunter-gatherers and farmers it came from. They are part of the Yamnaya share and are not counted again elsewhere. The split uses the parents published by <a href="https://www.nature.com/articles/s41586-024-08531-5" target="_blank" rel="noopener">Lazaridis et al. (2025)</a>: 73.7% Sredni Stog and 26.3% Remontnoye.</p>
     <details class="info"><summary>Reference samples</summary>
       <div class="info-body">
-        <p>The eight early groups, from <span id="count"></span> individuals:</p>
+        <p>The twelve early groups, from <span id="count"></span> individuals:</p>
         <ul id="sources"></ul>
         <p>Later groups:</p>
         <ul id="later"></ul>
@@ -103,7 +104,7 @@
       </div>
     </details>
     <h3 id="credits">Data and credits</h3>
-    <p>All samples come from Makedonas G25 (<a href="https://codeberg.org/MAKEDONAS/MAKEDONAS-G25" target="_blank" rel="noopener">codeberg.org/MAKEDONAS/MAKEDONAS-G25</a>), in the Global25 system by Davidski (Eurogenes).</p>
+    <p>All samples and averages come from Makedonas G25 (<a href="https://codeberg.org/MAKEDONAS/MAKEDONAS-G25" target="_blank" rel="noopener">codeberg.org/MAKEDONAS/MAKEDONAS-G25</a>), in the Global25 system by Davidski (Eurogenes).</p>
   </section>
 </main>
 <footer class="site-footer"><div class="wrap"><p>Made by XORPDE</p></div></footer>

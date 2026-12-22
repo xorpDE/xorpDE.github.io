@@ -4,7 +4,7 @@ Free ancestry tools for Global25 (G25) coordinates: https://xorpde.github.io
 
 - **Balkan Ancestry Calculator**: Thracian, Illyrian, Ancient Macedonian, Anatolian and Slavic shares, a pre-Slavic profile and the closest populations
 - **Balkan PCA Plot**: your position among modern Balkan and ancient populations
-- **Hunter-Gatherer & Farmer**: your ancestry as a mix of the earliest groups of West Eurasia ([method and tests](hunter-validation.md))
+- **Hunter-Gatherer & Farmer**: your ancestry as a mix of early hunter-gatherers, farmers and steppe herders ([method and tests](hunter-validation.md))
 - **Genetic Distance Heatmap**: the regions genetically closest to you
 - **Closer-To Map**: which of your chosen populations every country is closest to
 

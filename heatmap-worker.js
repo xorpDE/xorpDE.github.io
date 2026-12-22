@@ -1,7 +1,7 @@
 import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.mjs";
 
 const PYODIDE_BASE = "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/";
-const BUNDLE_URL = new URL("heatmap-engine.zip", self.location.href).href;
+const BUNDLE_URL = new URL("heatmap-engine.zip?v=20261222zd", self.location.href).href;
 const ENGINE_DIR = "/home/pyodide/engine";
 const PACKAGE_DIR = `${ENGINE_DIR}/g25heatmap`;
 

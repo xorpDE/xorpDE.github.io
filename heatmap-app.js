@@ -236,7 +236,7 @@
     if (worker || !canRun || fromFile) return;
     engine = "loading";
     try {
-      worker = new Worker("heatmap-worker.js?v=20261222a", { type: "module" }); 
+      worker = new Worker("heatmap-worker.js?v=20261222zd", { type: "module" }); 
     } catch (err) {
       engineFailed(err && err.message);
       return;

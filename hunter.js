@@ -5,7 +5,9 @@ const average = (r) => {
   const n = r.sources.reduce((s, x) => s + x.n, 0);
   return { ...r, n, coords: r.sources[0].coords.map((_, j) => r.sources.reduce((s, x) => s + x.n * x.coords[j], 0) / n) };
 };
-const refs = hunterReferences.map(average), later = hunterNear.map(average);
+const refs = hunterReferences.map(average), later = hunterNear.map(average), world = hunterWorld.map(average), indus = average(hunterIndus);
+// Yamnaya is the one later group with a row of its own.
+const groups = refs.concat(hunterWorldGroups, { label: "Steppe Herder (Yamnaya)", color: "#38bdf8" }), STEPPE = groups.length - 1;
 const WEST = 1, EAST = 2;
 const dot = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
 
@@ -34,17 +36,33 @@ function fit(target, vectors = refs.map((r) => r.coords)) {
 // alongside the earliest follows the coordinates much better; each later group is then split into
 // the earliest ones by its own fit.
 const early = refs.map((r) => r.coords).concat([centralAnatolia.coords]);
-const steps = early.concat(later.map((r) => r.coords));
 const toGroups = (w) => refs.map((_, i) => w[i] + (i === 0 ? w[refs.length] : 0));
 const split = (coords) => toGroups(fit(coords, early).weights);
 // Yamnaya fits the earliest groups poorly, so it is split through its two published parents, which fit better.
 const parents = yamnayaParents.map((p) => ({ ...average(p), makeup: split(average(p).coords) }));
 const makeup = later.map((r) => (r.label === "Yamnaya" ? refs.map((_, i) => parents.reduce((s, p) => s + p.share * p.makeup[i], 0)) : split(r.coords)));
-function estimate(target) {
-  const { weights: w, distance } = fit(target, steps);
-  return { distance, weights: toGroups(w).map((x, i) => makeup.reduce((s, m, k) => s + w[early.length + k] * m[i], x)) };
-}
 
+// Everything the target is fitted with, and how each source counts towards the groups.
+const only = (g) => groups.map((_, i) => (i === g ? 1 : 0));
+const mix = (weights, list) => groups.map((_, g) => list.reduce((s, x, i) => s + weights[i] * x.parts[g], 0));
+const pure = early.map((coords, i) => ({ coords, parts: only(i === refs.length ? 0 : i) }))
+  .concat(world.map((r) => ({ coords: r.coords, parts: only(groups.findIndex((g) => g.label === r.group)) })));
+const sources = pure.concat(
+  later.map((r, i) => ({ coords: r.coords, parts: r.label === "Yamnaya" ? only(STEPPE) : groups.map((_, g) => makeup[i][g] || 0) })),
+  { coords: indus.coords, parts: mix(fit(indus.coords, pure.map((x) => x.coords)).weights, pure) });
+
+// Shares this small of a group from outside West Eurasia are mostly noise, so the group is left out and the rest fitted again.
+const SMALLEST = 0.015;
+function estimate(target) {
+  const dropped = new Set();
+  for (;;) {
+    const list = sources.filter((x) => ![...dropped].some((g) => x.parts[g] > 0.1));
+    const { weights, distance } = fit(target, list.map((x) => x.coords)), shares = mix(weights, list);
+    const small = shares.map((_, g) => g).filter((g) => g >= refs.length && g < STEPPE && !dropped.has(g) && shares[g] > 0 && shares[g] < SMALLEST).sort((a, b) => shares[a] - shares[b])[0];
+    if (small === undefined) return { weights: shares, distance };
+    dropped.add(small);
+  }
+}
 // Allocate tenths so the rows sum to 100.0 and a split matches its parent.
 function apportion(weights, total = 1000) {
   const sum = weights.reduce((a, b) => a + b, 0);
@@ -81,17 +99,22 @@ const isLight = (color) => {
   return red * 0.3 + green * 0.6 + blue * 0.1 > 130;
 };
 // Western and eastern hunter-gatherers are fitted separately and shown as one group with two parts.
+// Yamnaya is shown with the early groups it came from.
+const steppeMakeup = makeup[later.findIndex((r) => r.label === "Yamnaya")];
 function summarize(weights) {
-  const groups = refs.map((r, i) => ({ label: r.label, color: r.color, weight: weights[i] }));
-  groups[WEST] = { label: "European Hunter-Gatherer", color: "#8b5cf6", weight: weights[WEST] + weights[EAST], split: true };
-  groups.splice(EAST, 1);
-  apportion(groups.map((g) => g.weight)).forEach((u, i) => { groups[i].units = u; });
-  const europe = groups[WEST], [w, e] = apportion([weights[WEST], weights[EAST]], europe.units);
-  europe.parts = [{ label: "Western", color: refs[WEST].color, units: w }, { label: "Eastern", color: refs[EAST].color, units: e }];
-  return groups;
+  const all = groups.map((r, i) => ({ label: r.label, color: r.color, weight: weights[i] }));
+  all[WEST] = { label: "European Hunter-Gatherer", color: "#8b5cf6", weight: weights[WEST] + weights[EAST], split: true };
+  all.splice(EAST, 1);
+  apportion(all.map((g) => g.weight)).forEach((u, i) => { all[i].units = u; });
+  const europe = all[WEST], [w, e] = apportion([weights[WEST], weights[EAST]], europe.units);
+  europe.parts = [{ label: "Western", color: refs[WEST].color, units: w }, { label: "Eastern", color: refs[EAST].color, units: e }].filter((p) => p.units);
+  const steppe = all[all.length - 1];
+  steppe.split = true;
+  steppe.parts = apportion(steppeMakeup, steppe.units).map((u, i) => ({ label: refs[i].label, color: refs[i].color, units: u })).filter((p) => p.units).sort((a, b) => b.units - a.units);
+  return all;
 }
-function segments(groups) {
-  return groups.map((g) => {
+function segments(present) {
+  return present.map((g) => {
     const bar = make("div", isLight(g.color) ? "dark-ink" : null, g.units >= 80 ? pct(g.units) : "");
     bar.style.cssText = `width:${g.units / 10}%;background:${g.color}`;
     bar.title = `${g.label} ${pct(g.units)}`;
@@ -100,13 +123,18 @@ function segments(groups) {
 }
 
 const MEANINGS = {
+  "Steppe Herder (Yamnaya)": "Bronze Age herders from the steppe north of the Black and Caspian Seas. Their descendants spread across Europe and much of Asia. The smaller rows show the early groups the Yamnaya came from.",
   "Anatolian Neolithic Farmer": "the first farmers of what is now Turkey. Their descendants brought farming to Europe.",
-  "European Hunter-Gatherer": "the people of Europe before farming. The western part uses samples from Britain, Ireland, France, Belgium and Luxembourg, the eastern part samples from Russia.",
-  "Caucasus Hunter-Gatherer": "hunter-gatherers from what is now Georgia. Much of this ancestry reached Europe with steppe herders such as the Yamnaya, and some came through Anatolia.",
+  "European Hunter-Gatherer": "the people of Europe before farming. The western part uses samples from Britain, Ireland, France, Belgium and Luxembourg, the eastern part samples from Russia. What came with the Yamnaya is listed under them.",
+  "Caucasus Hunter-Gatherer": "hunter-gatherers from what is now Georgia. In Europe most of this ancestry came with the Yamnaya and is listed under them. This row is the rest, for example from Anatolia.",
   "Zagros Neolithic Farmer": "early farmers from the Zagros Mountains in western Iran. They are related to the Caucasus hunter-gatherers, so the two can trade a few percent.",
   "Levantine Neolithic Farmer": "early farmers from what is now Jordan and Israel.",
   "North African Hunter-Gatherer": "hunter-gatherers from Taforalt in Morocco.",
-  "Lake Baikal Hunter-Gatherer": "hunter-gatherers from southern Siberia. Here they stand for East Asian and Siberian ancestry in general.",
+  "Siberian Hunter-Gatherer": "hunter-gatherers from around Lake Baikal and from Yakutia. Turkic and Mongolic peoples carry much of this ancestry.",
+  "Native American": "the first peoples of the Americas, from early hunter-gatherers to people who lived before European contact.",
+  "Sub-Saharan African": "West, Central, East and Southern Africans, including early hunter-gatherers from Ethiopia, Kenya, Cameroon and South Africa.",
+  "Ancient South Asian": "the people of India before farmers and herders arrived from the west. No unmixed ancient sample exists, so the Irula and Paniya of southern India and an Andaman Islander stand in. South Asians usually also have Zagros and steppe ancestry, so this is not their whole South Asian share.",
+  "East Asian": "early farmers from China, Taiwan and Vietnam, and Jomon hunter-gatherers from Japan.",
 };
 
 let shown = null;
@@ -143,13 +171,17 @@ const picture = () => ({
 });
 const list = (id, groups) => el(id).replaceChildren(...groups.map((r) => {
   const li = make("li");
-  li.append(make("strong", null, r.label), ` (${r.n}): ` + r.sources.map((s) => s.name.replace(/_/g, " ")).join(", "));
+  li.append(make("strong", null, r.label), `${r.n ? ` (${r.n})` : ""}: ` + r.sources.map((s) => s.name.replace(/_/g, " ")).join(", "));
   return li;
 }));
-list("sources", refs.map((r, i) => (i === 0 ? { ...r, n: r.n + centralAnatolia.n, sources: [...r.sources, centralAnatolia] } : r)));
-list("later", later);
+// All sources of a group in one line. Averages of present-day people are named but not counted.
+const members = groups.slice(0, STEPPE).map((g, i) => {
+  const parts = [refs[i], i === 0 && { ...centralAnatolia, sources: [centralAnatolia] }, ...world.filter((r) => r.group === g.label)].filter(Boolean);
+  return { label: g.label, n: parts.reduce((s, r) => s + (r.present ? 0 : r.n), 0), sources: parts.flatMap((r) => r.sources.map((x) => (r.present ? { name: `${x.name} (present-day)` } : x))) };
+});
+list("sources", members);list("later", later.concat(indus));
 list("parents", parents);
-el("count").textContent = refs.reduce((s, r) => s + r.n, centralAnatolia.n);
+el("count").textContent = members.reduce((s, r) => s + r.n, 0);
 const form = document.querySelector("form"), target = el("target");
 const field = window.XORPDE.coordinateField(target);
 let exampleText = ""; // the last example put into the field; it is not kept for the other tools
@@ -173,7 +205,7 @@ form.onsubmit = (e) => {
   if (sample.coords.some((x) => Math.abs(x) > 1)) return setError("These numbers are too large for scaled G25 coordinates. Check that you copied the scaled ones.");
   if (sample.coords.every((x) => x === sample.coords[0])) return setError("All 25 numbers are the same. Check the line you pasted.");
   const result = estimate(sample.coords);
-  if (result.distance > 0.15) return setError(`The fit distance of ${result.distance.toFixed(4)} is too large for a useful result. Check that the coordinates are scaled. This page is made for West Eurasian ancestry.`);
+  if (result.distance > 0.09) return setError(`The fit distance of ${result.distance.toFixed(4)} is too large, so the shares would be misleading. This happens with ancestry the calculator has no group for, such as Papuan or Polynesian. Check also that you used the scaled coordinates.`);
   setError("");
   if (target.value !== exampleText) window.XORPDE.remember(target.value);
   render(sample.name || "Your sample", result);

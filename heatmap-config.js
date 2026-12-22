@@ -13,6 +13,7 @@ window.SITE_CONFIG = {
   themes: [
     { key: "standard", label: "Standard", closest: "red", farthest: "dark blue" },
     { key: "bold", label: "Bold", closest: "dark red", farthest: "dark blue" },
+    { key: "rainbow", label: "Blue, green, red", closest: "red", farthest: "dark blue" },
     { key: "viridis", label: "Viridis", closest: "yellow", farthest: "dark purple" }
   ],
 
