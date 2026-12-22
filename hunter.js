@@ -7,7 +7,7 @@ const average = (r) => {
 };
 const refs = hunterReferences.map(average), later = hunterNear.map(average), world = hunterWorld.map(average), indus = average(hunterIndus);
 // Yamnaya is the one later group with a row of its own.
-const groups = refs.concat(hunterWorldGroups, { label: "Steppe Herder (Yamnaya)", color: "#38bdf8" }), STEPPE = groups.length - 1;
+const groups = refs.concat(hunterWorldGroups, { label: "Steppe Herder (Yamnaya)", color: "#2766d6" }), STEPPE = groups.length - 1;
 const dot = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
 
 // Nonnegative weights with sum 1 and the smallest distance: move weight between
@@ -93,10 +93,10 @@ function row(label, color, units) {
 
 const isLight = (color) => {
   const [red, green, blue] = color.match(/\w\w/g).map((h) => parseInt(h, 16));
-  return red * 0.3 + green * 0.6 + blue * 0.1 > 130;
+  return red * 0.3 + green * 0.6 + blue * 0.1 > 112;
 };
-// Shares below 1% are smaller than the error of the method, so they are left out and the others scaled to 100%.
-const SMALLEST_SHOWN = 0.01;
+// Shares below 0.3% are left out and the others scaled to 100%.
+const SMALLEST_SHOWN = 0.003;
 function summarize(weights) {
   const all = groups.map((r, i) => ({ label: r.label, color: r.color, weight: weights[i] < SMALLEST_SHOWN ? 0 : weights[i] }));
   apportion(all.map((g) => g.weight)).forEach((u, i) => { all[i].units = u; });

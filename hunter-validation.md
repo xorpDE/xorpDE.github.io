@@ -55,21 +55,21 @@ The solver minimizes Euclidean distance in 25 scaled coordinates under nonnegati
 
 | Input | Anatolian | Yamnaya | Western HG | Eastern HG | Caucasus | Zagros | Levantine | Distance |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Albanian | 58.5 | 31.3 | 3.6 | 0.0 | 2.7 | 2.2 | 1.7 | 0.0176 |
-| Greek | 55.2 | 27.2 | 2.7 | 0.0 | 5.1 | 4.2 | 5.6 | 0.0162 |
-| Macedonian | 53.4 | 35.2 | 3.9 | 0.0 | 2.1 | 1.7 | 3.7 | 0.0212 |
-| Bulgarian | 46.7 | 39.4 | 4.9 | 0.0 | 1.8 | 1.5 | 5.7 | 0.0272 |
-| Serb | 44.3 | 45.5 | 7.4 | 0.0 | 0.0 | 0.0 | 2.8 | 0.0347 |
-| Romanian | 45.8 | 43.7 | 5.6 | 0.0 | 0.0 | 0.0 | 4.9 | 0.0302 |
+| Albanian | 58.2 | 31.1 | 3.6 | 0.6 | 2.6 | 2.2 | 1.7 | 0.0176 |
+| Greek | 54.9 | 27.1 | 2.6 | 0.5 | 5.1 | 4.2 | 5.6 | 0.0162 |
+| Macedonian | 53.0 | 35.0 | 3.8 | 0.7 | 2.1 | 1.7 | 3.7 | 0.0212 |
+| Bulgarian | 46.5 | 39.1 | 4.9 | 0.6 | 1.8 | 1.5 | 5.6 | 0.0272 |
+| Serb | 43.9 | 45.1 | 7.4 | 0.8 | 0.0 | 0.0 | 2.8 | 0.0347 |
+| Romanian | 44.9 | 42.9 | 5.5 | 0.7 | 0.5 | 0.4 | 4.8 | 0.0302 |
 | Croat | 41.2 | 44.1 | 10.0 | 4.7 | 0.0 | 0.0 | 0.0 | 0.0401 |
 
-Shares below 1% are left out and the others scaled to 100%, because such small amounts are below the error of the method. Among 551 averages of present-day populations this left out 2.5% at most (Chechen), and no remaining share moved by more than 1.9 points. The fit distance is that of the full mix.
+Shares below 0.3% are left out and the others scaled to 100%. Among 551 averages of present-day populations this left out 0.8% at most (Mapuche), and no remaining share moved by more than 0.8 points. Shares below about 1% are smaller than the error of the method. The Romanian row above also has 0.3% Siberian. The fit distance is that of the full mix.
 
 Western and eastern hunter-gatherers were one row before. In the Balkan examples except the Croat average, the eastern part is below 1%, because Yamnaya already contains it. The split is less certain where the eastern part is larger: with noise of 0.003 added to each coordinate, the Croat eastern share ranged from about 1 to 11% and the western one from 8.5 to 11.4%.
 
 ### Why Yamnaya has its own row
 
-Earlier versions counted Yamnaya under the early groups it came from. About 12% of it is Anatolian in this calculator, so the Anatolian row of a Macedonian average read 57.1% instead of 53.0% (both before the 1% rule). The fit is the same, but the higher number could not be compared with models that list Yamnaya. [Wikipedia](https://en.wikipedia.org/wiki/Western_Steppe_Herders) gives about 14% Anatolian farmer ancestry for Yamnaya. The Southern Arc study, with other references, gives about 3% Anatolian and 3.5% Levantine, so the size of this part is uncertain.
+Earlier versions counted Yamnaya under the early groups it came from. About 12% of it is Anatolian in this calculator, so the Anatolian row of a Macedonian average read 57.1% instead of 53.0% (both before small shares are left out). The fit is the same, but the higher number could not be compared with models that list Yamnaya. [Wikipedia](https://en.wikipedia.org/wiki/Western_Steppe_Herders) gives about 14% Anatolian farmer ancestry for Yamnaya. The Southern Arc study, with other references, gives about 3% Anatolian and 3.5% Levantine, so the size of this part is uncertain.
 
 [Haak et al. (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5048219/) model present-day Europeans in the same way, as a mix of western hunter-gatherers, early farmers and Yamnaya, although they describe Yamnaya itself as a mixture.
 

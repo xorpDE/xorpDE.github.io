@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
 
   defaultTheme: "rainbow",
   themes: [
-    { key: "rainbow", label: "Blue, green, red", closest: "red", farthest: "dark blue" },
+    { key: "rainbow", label: "Standard", closest: "red", farthest: "dark blue" },
     { key: "standard", label: "Classic", closest: "red", farthest: "dark blue" },
     { key: "bold", label: "Bold", closest: "dark red", farthest: "dark blue" },
     { key: "viridis", label: "Viridis", closest: "yellow", farthest: "dark purple" }
@@ -50,7 +50,7 @@ window.SITE_CONFIG = {
   ],
 
   examples: [
-    { file: "heatmap-example-albanian.png", width: 2629, height: 2688, title: "Albanian", note: "Europe, Blue, green, red colours" },
+    { file: "heatmap-example-albanian.png", width: 2629, height: 2688, title: "Albanian", note: "Europe, Standard colours" },
     { file: "heatmap-example-sicilian.png", width: 2629, height: 2688, title: "Sicilian", note: "Europe, Bold colours" },
     { file: "heatmap-example-greek.png", width: 2629, height: 1693, title: "Greek (Central Macedonia)", note: "Mediterranean, Classic colours" },
     { file: "heatmap-example-world_czech.png", width: 2629, height: 1717, title: "Czech", note: "World, Viridis colours" }

@@ -24,7 +24,7 @@
   const YOU = "#e07840";
   const AXIS_ENDS = [["Mediterranean", "Slavic"], ["East Mediterranean", "Paleo-Balkan"], null, null];
   const FONT = 'system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-  const NAMES_FROM = 2.7; 
+  const NAMES_FROM = 1.25, NAMES_FROM_NARROW = 1.8;
 
   const BALKAN = new Set(["Albania", "Kosovo", "North Macedonia", "Greece", "Bulgaria", "Serbia", "Montenegro", "Bosnia", "Croatia", "Slovenia", "Romania", "Moldova"]);
   const shortName = (s) => s.replace(/\s*\([nN]=\d+\)/g, "");
@@ -195,7 +195,7 @@
     ctx.beginPath(); ctx.moveTo(0, Math.round(z.y) + 0.5); ctx.lineTo(W, Math.round(z.y) + 0.5); ctx.stroke();
 
     const r = Math.max(3.5, Math.min(6.5, 3.5 + Math.log2(view.scale / fitScale)));
-    const named = view.scale >= fitScale * NAMES_FROM;
+    const named = view.scale >= fitScale * (W < 600 ? NAMES_FROM_NARROW : NAMES_FROM);
     const visible = (s, m) => s.x > -m && s.x < W + m && s.y > -m && s.y < H + m;
     // After a search the populations that were found stand out and the rest fade.
     const searching = hits.size > 0, faded = 0.22;
@@ -256,6 +256,12 @@
     if (hovered && !hovered.anchor && !hovered.user) {
       const s = toScreen(hovered.p);
       main.push({ text: hovered.label, x: s.x, y: s.y, off: r * 1.5 + 5, size: 11.5, weight: 600, color: C.text, box: true, must: true });
+    }
+    // Where there is not room for every name, the ones closest to your samples come first.
+    if (users.length && names.length) {
+      const at = users.map((u) => toScreen(u.p));
+      names.forEach((n) => { n.d = Math.min(...at.map((s) => Math.hypot(s.x - n.x, s.y - n.y))); });
+      names.sort((a, b) => a.d - b.d);
     }
     main.concat(found, names).map((n) => placeName(taken, n)).filter(Boolean).reverse().forEach((n) => drawName(C, n));
 
@@ -466,14 +472,14 @@
     goTo(v);
     showPlot();
   }
-  // Close enough to read the names around your samples, far enough to keep about 30 other populations in the picture.
+  // Close enough to read the names around your samples, far enough to keep about 80 other populations in the picture.
   function zoomToUsers() {
     if (!users.length) return;
     const v = fit(users);
     const reach = points.filter((pt) => !pt.ancient || showAncient)
       .map(({ p }) => Math.min((W / 2 - 50) / Math.max(Math.abs(p[dimX] - v.cx), 1e-9), (H / 2 - 50) / Math.max(Math.abs(p[dimY] - v.cy), 1e-9)))
       .sort((a, b) => b - a);
-    const near = Math.max(fitScale * NAMES_FROM * 1.05, Math.min(fitScale * 6, reach[29]));
+    const near = Math.max(fitScale * (W < 600 ? 2.6 : 1.8), Math.min(fitScale * (W < 600 ? 4 : 3), reach[79]));
     v.scale = Math.min(near, Math.max(fitScale, v.scale * 0.75));
     goTo(v);
     showPlot();

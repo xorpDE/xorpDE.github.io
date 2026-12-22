@@ -28,9 +28,9 @@
       } catch (e) {}
     })(document.documentElement);
   </script>
-  <link rel="stylesheet" href="heatmap-styles.css?v=20261222zi">
-  <script src="heatmap-config.js?v=20261222zl" defer></script>
-  <script src="heatmap-app.js?v=20261222zi" defer></script>
+  <link rel="stylesheet" href="heatmap-styles.css?v=20261222zo">
+  <script src="heatmap-config.js?v=20261222zm" defer></script>
+  <script src="heatmap-app.js?v=20261222zo" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#create">Skip to the map tool</a>
@@ -72,40 +72,40 @@
           <div class="sample-buttons" id="sample-buttons" role="group" aria-labelledby="samples-label"></div>
         </div>
 
-        <div class="field-grid main-options">
-          <div class="field" id="region-field" hidden>
-            <label for="region-buttons">Map region</label>
-            <select id="region-buttons" aria-describedby="region-hint" autocomplete="off"></select>
-            <p class="hint" id="region-hint"></p>
-          </div>
-
-          <div class="field" id="layer-field" hidden>
-            <span class="field-label" id="layer-label">Show on the map</span>
-            <div class="checks" id="layer-buttons" role="group" aria-labelledby="layer-label" aria-describedby="layer-hint"></div>
-            <p class="hint" id="layer-hint">These replace the distance lines and numbers. The colour scale still shows the distances. Very small regions appear only in a zoomed download. Some disputed borders are dashed.</p>
-          </div>
-        </div>
-
-        <div class="field" id="theme-field" hidden>
-          <span class="field-label" id="theme-label">Colours</span>
-          <div class="choices" id="theme-buttons" role="group" aria-labelledby="theme-label"></div>
-        </div>
-
-        <details class="more-options" id="more-options">
-          <summary><span class="more-title">More options</span> <span class="more-values" id="options-summary"></span></summary>
-          <div class="more-body">
-            <div class="field" id="sampleset-field" hidden>
-              <span class="field-label" id="sampleset-label">Dataset</span>
-              <div class="choices" id="sampleset-buttons" role="group" aria-labelledby="sampleset-label" aria-describedby="sampleset-hint"></div>
-              <p class="hint" id="sampleset-hint">Two separate collections of population averages. If unsure, keep the first.</p>
+        <div class="settings">
+          <div class="setting" id="region-field" hidden>
+            <label class="setting-name" for="region-buttons">Map region</label>
+            <div>
+              <select id="region-buttons" aria-describedby="region-hint" autocomplete="off"></select>
+              <p class="hint" id="region-hint"></p>
             </div>
-            <div class="field-grid">
-              <div class="field">
-                <label for="map-name">Name on the map <span class="opt">(optional)</span></label>
-                <input id="map-name" name="name" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Taken from your line">
+          </div>
+
+          <div class="setting" id="theme-field" hidden>
+            <span class="setting-name" id="theme-label">Colours</span>
+            <div class="choices" id="theme-buttons" role="group" aria-labelledby="theme-label"></div>
+          </div>
+
+          <div class="setting" id="layer-field" hidden>
+            <span class="setting-name" id="layer-label">Show on the map</span>
+            <div>
+              <div class="choices" id="layer-buttons" role="group" aria-labelledby="layer-label" aria-describedby="layer-hint"></div>
+              <p class="hint" id="layer-hint">Shown instead of the distance lines and numbers.</p>
+            </div>
+          </div>
+
+          <details class="more-options" id="more-options">
+            <summary class="setting"><span class="setting-name">More options</span> <span class="more-values" id="options-summary"></span></summary>
+            <div class="setting" id="sampleset-field" hidden>
+              <span class="setting-name" id="sampleset-label">Dataset</span>
+              <div>
+                <div class="choices" id="sampleset-buttons" role="group" aria-labelledby="sampleset-label" aria-describedby="sampleset-hint"></div>
+                <p class="hint" id="sampleset-hint">Two separate collections of population averages. If unsure, keep the first.</p>
               </div>
-              <div class="field">
-                <label for="max-distance">Maximum distance</label>
+            </div>
+            <div class="setting">
+              <label class="setting-name" for="max-distance">Maximum distance</label>
+              <div>
                 <select id="max-distance" name="maxDistance" aria-describedby="max-hint" autocomplete="off">
                   <option value="0.05">0.05 (maximum contrast)</option>
                   <option value="0.07">0.07 (high contrast)</option>
@@ -114,12 +114,15 @@
                   <option value="0.2">0.20 (distant regions)</option>
                   <option value="0.3">0.30 (world map)</option>
                 </select>
+                <p class="hint" id="max-hint">Where the colour scale ends. Choose a larger distance if most of the map has the farthest colour, and a smaller one if everything looks close.</p>
               </div>
             </div>
-            <p class="hint" id="max-hint">Where the colour scale ends. Choose a larger distance if most of the map has the farthest colour, and a smaller one if everything looks close.</p>
-          </div>
-        </details>
-
+            <div class="setting">
+              <label class="setting-name" for="map-name">Name on the map</label>
+              <input id="map-name" name="name" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Taken from your line">
+            </div>
+          </details>
+        </div>
         <p class="hint" id="redraw-hint" hidden>If you change an option, the map below is drawn again.</p>
 
         <div class="submit-row">
@@ -214,7 +217,7 @@
         </details>
         <details id="method">
           <summary>How is the map made?</summary>
-          <p>Your coordinates are compared with every population in the chosen dataset. Each population has a place in its home region, which you can see with "Show populations". The areas between these places are estimated from the populations around them, with a method called kriging. Diaspora and outlier groups are left off the map, but can appear in the list of closest populations.</p>
+          <p>Your coordinates are compared with every population in the chosen dataset. Each population has a place in its home region, which you can see with "Show populations". The areas between these places are estimated from the populations around them, with a method called kriging. Diaspora and outlier groups are left off the map, but can appear in the list of closest populations. If you show regional borders, very small regions appear only in a zoomed download. Some disputed borders are dashed.</p>
         </details>
         <details id="q-upload">
           <summary>Is anything uploaded?</summary>

@@ -249,30 +249,72 @@ textarea:focus-visible, input[type="text"]:focus-visible, select:focus-visible {
 .clear-btn { margin: 0 0 0.4rem auto; padding: 0; font: inherit; font-size: 0.8125rem; color: var(--accent); background: none; border: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; cursor: pointer; }
 .clear-btn:hover { text-decoration-thickness: 2px; }
 
-.samples { margin: -0.35rem 0 1.25rem; }
-.samples-label { display: block; margin-bottom: 0.4rem; font-size: 0.8125rem; color: var(--muted); }
-.sample-buttons { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.samples { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: -0.25rem 0 1.25rem; }
+.samples-label { font-size: 0.8125rem; color: var(--muted); }
+.sample-buttons { display: flex; flex-wrap: wrap; gap: 0.375rem; }
 .button-secondary {
-  min-height: 2rem;
-  padding: 0.25rem 0.2rem;
+  min-height: 1.875rem;
+  padding: 0.2rem 0.75rem;
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
   line-height: 1.3;
-  color: var(--accent);
-  background: none;
-  border: 0;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
+}
+.button-secondary:hover { color: var(--accent-strong); background: var(--accent-soft); }
+
+/* The options: one row each, with the name on the left */
+.settings { border: 1px solid var(--rule); border-radius: var(--r-md); }
+.setting { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: start; gap: 0.5rem 1.25rem; padding: 0.8rem 1rem; }
+.setting + .setting, .settings > .more-options, .more-options > .setting { border-top: 1px solid var(--rule); }
+.more-options > summary.setting { border-top: 0; }
+.setting-name { padding-top: 0.5rem; font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
+#theme-field .setting-name { padding-top: 1rem; }
+.setting select, .setting input[type="text"] { max-width: 22rem; }
+.setting .hint:empty { display: none; }
+@media (max-width: 40rem) {
+  .setting { grid-template-columns: minmax(0, 1fr); padding: 0.8rem 0.875rem; }
+  .setting .setting-name, #theme-field .setting-name { padding-top: 0; }
+  .choices#layer-buttons { display: flex; }
+  .setting select, .setting input[type="text"] { max-width: none; }
+}
+
+select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237f8896' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 0.7rem center / 1rem;
   cursor: pointer;
 }
-.button-secondary:hover { text-decoration-thickness: 2px; }
+/* Browsers that can style the opened list show it in the look of the page; others use their own. */
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select { display: flex; align-items: center; }
+  select::picker-icon { display: none; }
+  ::picker(select) {
+    margin-block: 0.3rem;
+    padding: 0.3rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--chip-border);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-lg);
+  }
+  option { min-height: 2.125rem; padding: 0.35rem 0.6rem; font-size: 0.875rem; border-radius: var(--r-sm); }
+  option:hover, option:focus-visible { background: var(--surface-2); outline: none; }
+  option:checked { color: var(--accent-strong); font-weight: 600; background: var(--accent-soft); }
+  option::checkmark { display: none; }
+}
 
-.checks { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; min-height: 2.625rem; }
-.field .check { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0; font-size: 0.875rem; font-weight: 400; cursor: pointer; }
-.check input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent-fill); }
-.main-options .field { margin-bottom: 1.25rem; }
-
+/* The checkboxes look like the other choices */
+.check input { flex: none; width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent-fill); cursor: pointer; }
+.check:has(input:checked), .check:has(input:checked):hover { color: var(--accent-strong); background: var(--accent-soft); border-color: var(--accent); }
+.check:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.check input:focus-visible { outline: none; }
 .choices { display: flex; flex-wrap: wrap; gap: 0.375rem; }
 .choice {
   display: inline-flex;
@@ -302,21 +344,21 @@ textarea:focus-visible, input[type="text"]:focus-visible, select:focus-visible {
   .choice[aria-pressed="true"] { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }
 }
 
-#theme-buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 40rem; }
+#theme-buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 36rem) { #theme-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #theme-buttons .choice {
   flex-direction: column;
   align-items: stretch;
   justify-content: center;
   gap: 0.35rem;
-  padding: 0.5rem 0.5rem 0.4rem;
+  padding: 0.45rem 0.45rem 0.35rem;
   text-align: center;
 }
 #theme-buttons .choice::before {
   flex: none;
   width: 100%;
-  height: 0.5rem;
-  border-radius: 3px;
+  height: 0.875rem;
+  border-radius: 4px;
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
 }
 #theme-buttons .choice[data-theme="standard"]::before { content: ""; background: linear-gradient(90deg, #b71126, #d93429, #ed5f3c, #f98e52, #fdb96b, #fedc8c, #fff3ad, #f3fbd4, #dcf1f7, #b6dfec, #8ec2dc, #69a0ca, #4878b6, #384ca0); }
@@ -324,43 +366,25 @@ textarea:focus-visible, input[type="text"]:focus-visible, select:focus-visible {
 #theme-buttons .choice[data-theme="rainbow"]::before { content: ""; background: linear-gradient(90deg, #b2182b, #d7301f, #ef5a2a, #f98c3a, #f7bf4a, #dfdc55, #a9d154, #6cc05a, #35ab68, #1f9a85, #2390a8, #2b78b8, #2a5caa, #263f8f); }
 #theme-buttons .choice[data-theme="viridis"]::before { content: ""; background: linear-gradient(90deg, #e7e419, #b8de29, #89d548, #5cc863, #3aba76, #24aa83, #1f998a, #24878e, #2a768e, #32658e, #3b518b, #433d84, #482677, #470e61); }
 
-.more-options { border-block: 1px solid var(--rule); }
-.more-options > summary {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.6rem;
-  padding: 0.7rem 2rem 0.7rem 0;
-  list-style: none;
-  cursor: pointer;
-}
+.more-options > summary { position: relative; align-items: baseline; padding-right: 2.5rem; list-style: none; cursor: pointer; border-radius: var(--r-md); }
 .more-options > summary::-webkit-details-marker { display: none; }
 .more-options > summary::after {
   content: "";
   position: absolute;
-  right: 0.45rem;
-  top: 1.05rem;
+  right: 1.1rem;
+  top: 50%;
   width: 0.45rem;
   height: 0.45rem;
+  margin-top: -0.35rem;
   border-right: 2px solid var(--muted);
   border-bottom: 2px solid var(--muted);
   transform: rotate(45deg);
   transition: transform 0.2s;
 }
-.more-options[open] > summary::after { top: 1.3rem; transform: rotate(-135deg); }
-.more-title { font-size: 0.875rem; font-weight: 600; }
-.more-options > summary:hover .more-title { color: var(--accent); }
+.more-options[open] > summary::after { margin-top: -0.1rem; transform: rotate(-135deg); }
+.more-options > summary .setting-name { padding-top: 0; }
+.more-options > summary:hover .setting-name { color: var(--accent); }
 .more-values { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.more-body { padding: 0.35rem 0 1.1rem; }
-.more-body .field:last-child, .more-body .field-grid .field { margin-bottom: 0; }
-
-.field-grid { display: grid; gap: 1rem 1.25rem; }
-.main-options { gap: 0 1.25rem; }
-@media (min-width: 560px) {
-  .field-grid { grid-template-columns: 1fr 1fr; }
-}
-
 .button {
   display: inline-flex;
   align-items: center;

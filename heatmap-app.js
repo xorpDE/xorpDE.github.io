@@ -883,7 +883,7 @@
   ui.themeField.hidden = THEMES.length < 2;
 
   LAYERS.forEach((l) => {
-    const label = make("label", "check"), box = make("input");
+    const label = make("label", "choice check"), box = make("input");
     box.type = "checkbox";
     box.autocomplete = "off";
     box.dataset.layer = l.key;
