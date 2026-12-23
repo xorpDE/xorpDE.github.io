@@ -29,10 +29,10 @@
   </script>
   <link rel="stylesheet" href="site.css?v=20261222zo">
   <script src="site.js?v=20261222z" defer></script>
-  <link rel="stylesheet" href="hunter.css?v=20261222za">
+  <link rel="stylesheet" href="hunter.css?v=20261223a">
   <script defer src="result-tools.js?v=20261222zh"></script>
-  <script defer src="hunter-data.js?v=20261222zo"></script>
-  <script defer src="hunter.js?v=20261222zo"></script>
+  <script defer src="hunter-data.js?v=20261223a"></script>
+  <script defer src="hunter.js?v=20261223a"></script>
 </head>
 <body>
 <a class="skip-link" href="#target">Skip to coordinates</a>
@@ -83,27 +83,25 @@
     <p class="result-note" id="note" hidden></p>
     <div class="admix-bar" id="bar" aria-hidden="true"></div>
     <div id="rows"></div>
-    <p class="result-note" id="steppeNote" hidden>The Yamnaya were mostly hunter-gatherers by origin. That part is counted in their row, so any other hunter-gatherer row shows only what came on top of it.</p>
+    <p class="result-note" id="steppeNote" hidden>The Yamnaya were mostly hunter-gatherers by origin. That part is counted in their row, so the Western and Caucasus Hunter-Gatherer rows show only what came on top of it.</p>
     <p class="distance-badge"><span class="distance-label">Fit distance</span> <span class="distance-val" id="distance"></span> <span class="distance-label">(lower is better, up to 0.025 is a close fit)</span></p>
-    <p class="result-note" id="warning" hidden>This mix does not match your coordinates well, so do not rely on these shares. Baltic, Arabian and some Siberian and African groups fit only roughly. Check also that you used the scaled coordinates.</p>
+    <p class="result-note" id="warning" hidden>This mix does not match your coordinates well, so do not rely on these shares. Baltic, Ukrainian, Russian and some Arabian, Siberian and African groups fit only roughly. Check also that you used the scaled coordinates.</p>
     <details class="info"><summary>What do these mean?</summary><div class="info-body" id="meaning"></div></details>
   </section>
 
   <h2 class="section-title" id="about">About the calculator</h2>
   <section class="about" aria-labelledby="about">
-    <p>The calculator looks for the mix of early and later ancient groups closest to your 25 coordinates, then splits the later groups into twelve early ones, except Yamnaya. The percentages describe that mix. They are estimates, can be off by several points, and cannot prove personal ancestry.</p>
-    <p>Shares below 0.3% are left out. For Native American, Sub-Saharan African, Ancient South Asian and East Asian the limit is 1.5%, because smaller amounts of these are mostly noise. Other shares below about 1% are uncertain too.</p>
-    <p>Yamnaya has its own row, as in many other calculators. The Yamnaya were already a mix of hunter-gatherers and some farmers. That part is counted only in their row, so the other rows are lower than in calculators without Yamnaya.</p>
-    <details class="info"><summary>Reference samples</summary>
+    <p>The calculator looks for the mix of samples closest to your 25 coordinates and adds them up by group. It uses only the <span id="count"></span> samples of the <a href="https://codeberg.org/MAKEDONAS/MAKEDONAS-G25/src/branch/main/Eurasian%20Neolithic%20Calculator.txt" target="_blank" rel="noopener">Eurasian Neolithic Calculator</a> by Makedonas G25. The percentages are estimates, can be off by several points, and cannot prove personal ancestry.</p>
+    <p>Shares below 0.3% are left out. For the groups from Siberia, East and South Asia, the Americas and Sub-Saharan Africa the limit is 1.5%, because smaller amounts of these are mostly noise. Other shares below about 1% are uncertain too.</p>
+    <p>The Yamnaya were already a mix of hunter-gatherers and some farmers. That part is counted only in their row, and it includes most of the Eastern Hunter-Gatherer ancestry of Europeans, which has no row of its own.</p>
+    <details class="info"><summary>Samples</summary>
       <div class="info-body">
-        <p>The twelve early groups, from <span id="count"></span> individuals:</p>
+        <p>The groups with their number of samples:</p>
         <ul id="sources"></ul>
-        <p>Later groups:</p>
-        <ul id="later"></ul>
       </div>
     </details>
     <h3 id="credits">Data and credits</h3>
-    <p>All samples and averages come from Makedonas G25 (<a href="https://codeberg.org/MAKEDONAS/MAKEDONAS-G25" target="_blank" rel="noopener">codeberg.org/MAKEDONAS/MAKEDONAS-G25</a>), in the Global25 system by Davidski (Eurogenes).</p>
+    <p>The samples and the population averages come from Makedonas G25 (<a href="https://codeberg.org/MAKEDONAS/MAKEDONAS-G25" target="_blank" rel="noopener">codeberg.org/MAKEDONAS/MAKEDONAS-G25</a>), in the Global25 system by Davidski (Eurogenes).</p>
   </section>
 </main>
 <footer class="site-footer"><div class="wrap"><p>Made by XORPDE</p></div></footer>
